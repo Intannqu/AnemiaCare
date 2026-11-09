@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -840,56 +839,7 @@ tbody tr:last-child td {
 <div class="app">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <a href="{{ url('/admin/dashboard') }}" class="brand">
-            <div class="brand-symbol">♥</div>
-            <div>
-                <div class="brand-name">AnemiaCare</div>
-                <div class="brand-tagline">Kenali Gejalanya, Jaga Kesehatanmu</div>
-            </div>
-        </a>
-
-        <div class="menu-heading">MENU UTAMA</div>
-
-        <nav class="sidebar-menu">
-            <a href="{{ url('/admin/dashboard') }}">
-                <span class="menu-icon">▦</span>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="{{ url('/admin/informasi-anemia') }}">
-                <span class="menu-icon">♡</span>
-                <span>Informasi Anemia</span>
-            </a>
-
-            <a href="{{ url('/admin/data-gejala') }}">
-                <span class="menu-icon">☷</span>
-                <span>Data Gejala</span>
-            </a>
-
-            <a href="{{ url('/admin/riwayat-pasien') }}" class="active">
-                <span class="menu-icon">◷</span>
-                <span>Riwayat Pasien</span>
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="profile">
-                <div class="profile-avatar">♙</div>
-                <div>
-                    <div class="profile-name">
-                        {{ Auth::check() ? Auth::user()->name : 'Admin' }}
-                    </div>
-                    <div class="profile-role">Administrator</div>
-                </div>
-            </div>
-
-            <a href="{{ url('/logout') }}" class="logout">
-                <span>↪</span>
-                <span>Keluar</span>
-            </a>
-        </div>
-    </aside>
+    @include('admin.partials.sidebar', ['active' => 'riwayat'])
 
     <!-- KONTEN UTAMA -->
     <main class="main">
@@ -997,62 +947,35 @@ tbody tr:last-child td {
                     </thead>
 
                     <tbody id="patientTable">
-                        <tr data-date="2026-10-12">
-                            <td class="check-cell">
-                                <input type="checkbox" class="row-check" aria-label="Pilih Intan">
-                            </td>
-                            <td class="row-number">1.</td>
-                            <td class="patient-name">Intan</td>
-                            <td class="gender">Perempuan</td>
-                            <td class="date-cell">12/10/2026</td>
-                            <td>22</td>
-                            <td class="symptom-text" title="Pusing, kelelahan">Pusing, kelelahan</td>
-                            <td><span class="result anemia">Anemia</span></td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button type="button" class="action-btn detail" onclick="showDetails(this)" title="Lihat detail" aria-label="Lihat detail">⌕</button>
-                                    <button type="button" class="action-btn delete" onclick="deletePatient(this)" title="Hapus data" aria-label="Hapus data">×</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr data-date="2026-10-12">
-                            <td class="check-cell">
-                                <input type="checkbox" class="row-check" aria-label="Pilih Rajik">
-                            </td>
-                            <td class="row-number">2.</td>
-                            <td class="patient-name">Rajik</td>
-                            <td class="gender">Laki-laki</td>
-                            <td class="date-cell">12/10/2026</td>
-                            <td>22</td>
-                            <td class="symptom-text" title="Pucat, jantung berdebar">Pucat, jantung berdebar</td>
-                            <td><span class="result anemia">Anemia</span></td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button type="button" class="action-btn detail" onclick="showDetails(this)" title="Lihat detail" aria-label="Lihat detail">⌕</button>
-                                    <button type="button" class="action-btn delete" onclick="deletePatient(this)" title="Hapus data" aria-label="Hapus data">×</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr data-date="2026-10-12">
-                            <td class="check-cell">
-                                <input type="checkbox" class="row-check" aria-label="Pilih Siti">
-                            </td>
-                            <td class="row-number">3.</td>
-                            <td class="patient-name">Siti</td>
-                            <td class="gender">Perempuan</td>
-                            <td class="date-cell">12/10/2026</td>
-                            <td>22</td>
-                            <td class="symptom-text" title="Tekanan darah rendah">Tekanan darah rendah</td>
-                            <td><span class="result non-anemia">Non-Anemia</span></td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button type="button" class="action-btn detail" onclick="showDetails(this)" title="Lihat detail" aria-label="Lihat detail">⌕</button>
-                                    <button type="button" class="action-btn delete" onclick="deletePatient(this)" title="Hapus data" aria-label="Hapus data">×</button>
-                                </div>
-                            </td>
-                        </tr>
+                        @foreach ($riwayat as $item)
+                            @php
+                                $gejalaText = implode(', ', $item->gejalaDialami()) ?: 'Tidak ada gejala dicatat';
+                            @endphp
+                            <tr data-date="{{ $item->created_at->format('Y-m-d') }}" data-id="{{ $item->id }}">
+                                <td class="check-cell">
+                                    <input type="checkbox" class="row-check" aria-label="Pilih {{ $item->nama }}">
+                                </td>
+                                <td class="row-number">{{ $loop->iteration }}.</td>
+                                <td class="patient-name">{{ $item->nama }}</td>
+                                <td class="gender">{{ $item->jenis_kelamin }}</td>
+                                <td class="date-cell">{{ $item->created_at->format('d/m/Y') }}</td>
+                                <td>{{ $item->usia }}</td>
+                                <td class="symptom-text" title="{{ $gejalaText }}">{{ $gejalaText }}</td>
+                                <td>
+                                    @if ($item->isAnemia())
+                                        <span class="result anemia">Anemia</span>
+                                    @else
+                                        <span class="result non-anemia">Non-Anemia</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button type="button" class="action-btn detail" onclick="showDetails(this)" title="Lihat detail" aria-label="Lihat detail {{ $item->nama }}">⌕</button>
+                                        <button type="button" class="action-btn delete" onclick="deletePatient(this)" title="Hapus data" aria-label="Hapus {{ $item->nama }}">×</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
 
@@ -1104,6 +1027,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchName');
     const dateInput = document.getElementById('filterDate');
     const selectAll = document.getElementById('selectAll');
+
+    function hapusDiServer(url, method, body) {
+        return fetch(url, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: body ? JSON.stringify(body) : null
+        }).then(function (response) {
+            if (!response.ok) {
+                alert('Data gagal dihapus. Muat ulang halaman lalu coba lagi.');
+                throw new Error('Hapus gagal');
+            }
+        });
+    }
 
     function getRows() {
         return Array.from(table.querySelectorAll('tr'));
@@ -1203,15 +1143,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!selectedRows.length) return;
 
-        if (confirm('Hapus ' + selectedRows.length + ' data pasien yang dipilih dari tampilan ini?')) {
-            selectedRows.forEach(function (row) {
-                row.remove();
+        if (confirm('Hapus ' + selectedRows.length + ' data pasien yang dipilih? Data akan dihapus permanen.')) {
+            hapusDiServer(
+                '{{ route('admin.riwayat.destroy-many') }}',
+                'POST',
+                { ids: selectedRows.map(function (row) { return row.dataset.id; }) }
+            ).then(function () {
+                selectedRows.forEach(function (row) {
+                    row.remove();
+                });
+                updateNumbers();
+                updateSummary();
+                filterTable();
+                updateSelection();
             });
-
-            updateNumbers();
-            updateSummary();
-            filterTable();
-            updateSelection();
         }
     });
 
@@ -1219,12 +1164,18 @@ document.addEventListener('DOMContentLoaded', function () {
         const row = button.closest('tr');
         const name = row.querySelector('.patient-name').textContent.trim();
 
-        if (confirm('Apakah kamu yakin ingin menghapus riwayat pasien ' + name + ' dari tampilan ini?')) {
-            row.remove();
-            updateNumbers();
-            updateSummary();
-            filterTable();
-            updateSelection();
+        if (confirm('Apakah kamu yakin ingin menghapus riwayat pasien ' + name + '? Data akan dihapus permanen.')) {
+            hapusDiServer(
+                '{{ url('/admin/riwayat-pasien') }}/' + encodeURIComponent(row.dataset.id),
+                'DELETE',
+                null
+            ).then(function () {
+                row.remove();
+                updateNumbers();
+                updateSummary();
+                filterTable();
+                updateSelection();
+            });
         }
     };
 

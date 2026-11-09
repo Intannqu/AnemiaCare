@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -718,42 +717,7 @@ html body .app .main {
 <body>
 <div class="app">
 
-<aside class="sidebar">
-    <a href="{{ url('/admin/dashboard') }}" class="brand">
-        <div class="brand-icon">♥</div>
-        <div>
-            <div class="brand-name">AnemiaCare</div>
-            <small>Kenali Gejalanya, Jaga Kesehatanmu</small>
-        </div>
-    </a>
-
-    <div class="menu-title">Menu utama</div>
-    <nav class="menu">
-        <a href="{{ url('/admin/dashboard') }}">
-            <span class="menu-icon">▦</span> Dashboard
-        </a>
-        <a href="{{ url('/admin/informasi-anemia') }}">
-            <span class="menu-icon">♡</span> Informasi Anemia
-        </a>
-        <a href="{{ url('/admin/data-gejala') }}" class="active">
-            <span class="menu-icon">☷</span> Data Gejala
-        </a>
-        <a href="{{ url('/admin/riwayat-pasien') }}">
-            <span class="menu-icon">◷</span> Riwayat Pasien
-        </a>
-    </nav>
-
-    <div class="sidebar-bottom">
-        <div class="profile">
-            <div class="avatar">♙</div>
-            <div>
-                <strong>{{ Auth::user()->name ?? 'Admin' }}</strong>
-                <small>Administrator</small>
-            </div>
-        </div>
-        <a href="{{ url('/logout') }}" class="logout">↪ &nbsp; Keluar</a>
-    </div>
-</aside>
+@include('admin.partials.sidebar', ['active' => 'gejala'])
 
 <main class="main">
     <header class="topbar">

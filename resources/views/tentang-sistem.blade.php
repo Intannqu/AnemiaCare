@@ -618,83 +618,7 @@
         }
 
 
-        /* =========================================
-           FOOTER
-        ========================================= */
-
-        footer {
-            padding: 45px 7% 25px;
-
-            background: #21171a;
-
-            color: white;
-        }
-
-        .footer-container {
-            max-width: 1150px;
-
-            margin: auto;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            gap: 40px;
-        }
-
-        .footer-logo {
-            color: #ffb4be;
-
-            font-size: 22px;
-            font-weight: 700;
-
-            margin-bottom: 8px;
-        }
-
-        .footer-description {
-            max-width: 400px;
-
-            color: #cfcfcf;
-
-            font-size: 13px;
-        }
-
-        .footer-links {
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 8px;
-        }
-
-        .footer-links a {
-            color: #d8d8d8;
-
-            text-decoration: none;
-
-            font-size: 13px;
-        }
-
-        .footer-links a:hover {
-            color: #ffb4be;
-        }
-
-        .copyright {
-            max-width: 1150px;
-
-            margin: 30px auto 0;
-
-            padding-top: 20px;
-
-            border-top: 1px solid rgba(255,255,255,0.1);
-
-            color: #999;
-
-            font-size: 12px;
-        }
-
-
-        /* =========================================
+                /* =========================================
            RESPONSIVE
         ========================================= */
 
@@ -751,10 +675,6 @@
 
                 text-align: center;
             }
-
-            .footer-container {
-                flex-direction: column;
-            }
         }
 
 
@@ -800,46 +720,7 @@
      NAVBAR
 ================================================== -->
 
-<header class="navbar">
-
-    <a href="/" class="logo">
-
-        <div class="logo-symbol">
-            ♡
-        </div>
-
-        <div>
-
-            <div class="logo-name">
-                Anemia<span>Care</span>
-            </div>
-
-            <small class="logo-tagline">
-                Kenali Gejalanya • Jaga Kesehatanmu
-            </small>
-
-        </div>
-
-    </a>
-
-
-    <nav class="nav-menu">
-
-    <a href="{{ route('home') }}" class="nav-link">
-        Informasi Anemia
-    </a>
-
-    <a href="{{ route('tentang.sistem') }}" class="nav-link">
-        Tentang Sistem
-    </a>
-
-    <a href="{{ route('skrining') }}" class="nav-link">
-        Skrining Anemia
-    </a>
-
-</nav>
-
-</header>
+@include('partials.navbar', ['active' => 'tentang', 'loginModal' => false])
 
 
 
@@ -872,7 +753,7 @@
 
 
         <div class="hero-illustration">
-            🩺
+            <img src="{{ asset('images/bg-info.png') }}" alt="AnemiaCare" class="ac-navbar__logo-img">
         </div>
 
     </div>
@@ -1199,54 +1080,7 @@
      FOOTER
 ================================================== -->
 
-<footer>
-
-    <div class="footer-container">
-
-        <div>
-
-            <div class="footer-logo">
-                AnemiaCare
-            </div>
-
-            <p class="footer-description">
-                Sistem deteksi dini penyakit anemia berbasis
-                website menggunakan algoritma Naive Bayes.
-            </p>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="/">
-                Beranda
-            </a>
-
-            <a href="/informasi-anemia">
-                Informasi Anemia
-            </a>
-
-            <a href="/tentang-sistem">
-                Tentang Sistem
-            </a>
-
-            <a href="/skrining">
-                Skrining Anemia
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <div class="copyright">
-
-        © 2026 AnemiaCare. Sistem Deteksi Dini Penyakit Anemia.
-
-    </div>
-
-</footer>
+@include('partials.footer')
 
 
 </body>

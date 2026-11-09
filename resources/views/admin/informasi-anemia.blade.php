@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -934,152 +933,87 @@ textarea.form-control {
                 padding: 14px;
             }
         }
+
+        /* ===== TAMBAHAN: kategori, status, notifikasi, form tambah/edit ===== */
+        .flash {
+            margin: 0 0 18px;
+            padding: 13px 16px;
+            border: 1px solid #cfe9db;
+            border-radius: 11px;
+            background: #effaf3;
+            color: #1f7a4d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .badge-kategori {
+            background: #f9e8e9;
+            color: #b42332;
+        }
+
+        .badge-on {
+            background: #e9f8ef;
+            color: #1f7a4d;
+        }
+
+        .badge-off {
+            background: #f1eeee;
+            color: #7b6f72;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 120px;
+            gap: 14px;
+        }
+
+        select.form-control {
+            appearance: auto;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #383034;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .check-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: #b42332;
+        }
+
+        @media (max-width: 520px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
 <body>
+
 <div class="app">
 
-    
-<!-- POP-UP EDIT INFORMASI ANEMIA -->
-<div class="modal-overlay"
-     id="editModal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="modalTitle">
-
-    <div class="modal-card">
-
-        <div class="modal-header">
-            <div class="modal-heading">
-                <div class="modal-icon">✎</div>
-
-                <div>
-                    <h2 id="modalTitle">Edit Informasi Anemia</h2>
-                    <p>Perbarui informasi edukasi anemia dengan mudah.</p>
-                </div>
-            </div>
-
-            <button type="button"
-                    class="modal-close"
-                    onclick="closeEditModal()"
-                    aria-label="Tutup pop-up">
-                &times;
-            </button>
-        </div>
-
-        <form id="editInfoForm">
-            <div class="modal-body">
-
-                <div class="modal-error" id="modalError" role="alert">
-                    Silakan lengkapi semua kolom terlebih dahulu.
-                </div>
-
-                <div class="form-group">
-                    <label for="editTitle">
-                        Judul Informasi <span class="required-mark">*</span>
-                    </label>
-
-                    <input type="text"
-                           id="editTitle"
-                           class="form-control"
-                           placeholder="Contoh: Pengertian Anemia"
-                           maxlength="150"
-                           required>
-
-                    <p class="field-hint">
-                        Masukkan judul informasi yang singkat dan jelas.
-                    </p>
-                </div>
-
-                <div class="form-group">
-                    <label for="editDescription">
-                        Deskripsi Informasi <span class="required-mark">*</span>
-                    </label>
-
-                    <textarea id="editDescription"
-                              class="form-control"
-                              placeholder="Tuliskan deskripsi informasi anemia..."
-                              maxlength="5000"
-                              required></textarea>
-
-                    <p class="field-hint">
-                        Masukkan penjelasan yang mudah dipahami pengunjung.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="modal-footer">
-                <button type="button"
-                        class="modal-btn modal-btn-cancel"
-                        onclick="closeEditModal()">
-                    Batal
-                </button>
-
-                <button type="submit"
-                        class="modal-btn modal-btn-save">
-                    Simpan Perubahan
-                </button>
-            </div>
-        </form>
-
-    </div>
-</div>
-
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <a href="{{ url('/admin/dashboard') }}" class="brand">
-            <div class="brand-row">
-                <span class="brand-icon">♥</span>
-                <span class="brand-name">AnemiaCare</span>
-            </div>
-            <span class="brand-caption">
-                Kenali Gejalanya, Jaga Kesehatanmu
-            </span>
-        </a>
-
-        <div class="nav-label">Menu utama</div>
-
-        <nav class="menu">
-            <a href="{{ url('/admin/dashboard') }}">
-                <span class="menu-icon">▦</span>
-                Dashboard
-            </a>
-
-            <a href="{{ url('/admin/informasi-anemia') }}" class="active">
-                <span class="menu-icon">♡</span>
-                Informasi Anemia
-            </a>
-
-            <a href="{{ url('/admin/data-gejala') }}">
-                <span class="menu-icon">☷</span>
-                Data Gejala
-            </a>
-
-            <a href="{{ url('/admin/riwayat-pasien') }}">
-                <span class="menu-icon">◷</span>
-                Riwayat Pasien
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="profile">
-                <div class="avatar">A</div>
-                <div class="profile-info">
-                    <strong>{{ Auth::user()->name ?? 'Admin' }}</strong>
-                    <span>Administrator</span>
-                </div>
-            </div>
-
-            <a href="{{ url('/logout') }}" class="logout">
-                <span>↪</span>
-                Keluar dari akun
-            </a>
-        </div>
-
-    </aside>
+    @include('admin.partials.sidebar', ['active' => 'informasi'])
 
     <!-- KONTEN UTAMA -->
     <main class="main">
@@ -1087,20 +1021,24 @@ textarea.form-control {
         <header class="topbar">
             <div>
                 <div class="title-row">
-                    <a href="{{ url('/admin/dashboard') }}"
+                    <a href="{{ route('admin.dashboard') }}"
                        class="back-link"
                        aria-label="Kembali ke dashboard">←</a>
-
                     <h1>Informasi Anemia</h1>
                 </div>
-
                 <p class="page-subtitle">
                     Kelola informasi dan edukasi mengenai anemia.
                 </p>
             </div>
 
-            <div class="top-avatar" title="Administrator">A</div>
+            <div class="top-avatar" title="{{ Auth::user()->name ?? 'Administrator' }}">
+                {{ mb_strtoupper(mb_substr(Auth::user()->name ?? 'A', 0, 1)) }}
+            </div>
         </header>
+
+        @if (session('status'))
+            <div class="flash" role="status">{{ session('status') }}</div>
+        @endif
 
         <!-- INFORMASI HALAMAN -->
         <section class="intro">
@@ -1108,15 +1046,14 @@ textarea.form-control {
             <div>
                 <h2>Kelola Informasi Anemia</h2>
                 <p>
-                    Tambahkan, perbarui, dan kelola konten edukasi
-                    agar informasi kesehatan tetap mudah dipahami.
+                    Informasi di sini tampil langsung di halaman beranda pengunjung.
+                    Atur kategori, urutan, dan status tampil tiap informasi.
                 </p>
             </div>
         </section>
 
         <!-- TABEL INFORMASI -->
         <section class="content-card">
-
             <div class="card-header">
                 <div>
                     <h2>Daftar Informasi</h2>
@@ -1133,15 +1070,10 @@ textarea.form-control {
                             aria-label="Cari judul informasi">
                     </label>
 
-                    <!-- Sesuaikan URL ini dengan route tambah informasi -->
-                    
-<button type="button"
-        class="btn btn-primary"
-        onclick="openAddModal()">
-    <span>＋</span>
-    Tambah Informasi
-</button>
-
+                    <button type="button" class="btn btn-primary" onclick="bukaModal(null)">
+                        <span>＋</span>
+                        Tambah Informasi
+                    </button>
                 </div>
             </div>
 
@@ -1151,160 +1083,81 @@ textarea.form-control {
                         <tr>
                             <th>No.</th>
                             <th>Judul Informasi</th>
+                            <th>Kategori</th>
                             <th>Deskripsi Singkat</th>
+                            <th>Status</th>
                             <th>Tanggal Dibuat</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
 
                     <tbody id="infoTable">
-                        <tr>
-                            <td class="number-cell">01</td>
-                            <td>
-                                <div class="info-title">Pengertian Anemia</div>
-                            </td>
-                            <td>
-                                <div class="description">
-                                    Penjelasan mengenai pengertian anemia...
-                                </div>
-                            </td>
-                            <td class="date">24/10/2026</td>
-                            <td>
-                                <button type="button"
-        class="action-btn edit-btn"
-        title="Edit informasi"
-        aria-label="Edit informasi"
-        onclick="openEditModal(this)">
-    ✎
-</button>
+                        @foreach ($daftar as $item)
+                            <tr data-info="{{ json_encode([
+                                'id' => $item->id,
+                                'kategori' => $item->kategori,
+                                'judul' => $item->judul,
+                                'deskripsi' => $item->deskripsi,
+                                'ikon' => $item->ikon,
+                                'urutan' => $item->urutan,
+                                'aktif' => $item->aktif,
+                            ]) }}">
+                                <td class="number-cell">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</td>
+                                <td>
+                                    <div class="info-title">{{ $item->judul }}</div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-kategori">{{ $kategori[$item->kategori] ?? $item->kategori }}</span>
+                                </td>
+                                <td>
+                                    <div class="description">{{ mb_strimwidth($item->deskripsi, 0, 90, '…') }}</div>
+                                </td>
+                                <td>
+                                    @if ($item->aktif)
+                                        <span class="badge badge-on">Tampil</span>
+                                    @else
+                                        <span class="badge badge-off">Disembunyikan</span>
+                                    @endif
+                                </td>
+                                <td class="date">{{ $item->created_at->format('d/m/Y') }}</td>
+                                <td>
+                                    <div class="actions">
+                                        <button type="button"
+                                                class="action-btn edit-btn"
+                                                title="Edit informasi"
+                                                aria-label="Edit {{ $item->judul }}"
+                                                onclick="bukaModal(JSON.parse(this.closest('tr').dataset.info))">✎</button>
 
-                                    <button type="button"
-                                            class="action-btn delete-btn"
-                                            title="Hapus informasi"
-                                            aria-label="Hapus informasi"
-                                            onclick="confirmDelete('Pengertian Anemia')">⌫</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="number-cell">02</td>
-                            <td>
-                                <div class="info-title">Gejala Anemia</div>
-                            </td>
-                            <td>
-                                <div class="description">
-                                    Informasi mengenai tanda dan gejala anemia...
-                                </div>
-                            </td>
-                            <td class="date">24/10/2026</td>
-                            <td>
-                                <<button type="button"
-        class="action-btn edit-btn"
-        onclick="openEditModal(this)">
-    ✎
-</button>
-
-                                    <button type="button"
-                                            class="action-btn delete-btn"
-                                            title="Hapus informasi"
-                                            aria-label="Hapus informasi"
-                                            onclick="confirmDelete('Gejala Anemia')">⌫</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="number-cell">03</td>
-                            <td>
-                                <div class="info-title">Penyebab Anemia</div>
-                            </td>
-                            <td>
-                                <div class="description">
-                                    Informasi mengenai penyebab anemia...
-                                </div>
-                            </td>
-                            <td class="date">24/10/2026</td>
-                            <td>
-                                <<button type="button"
-        class="action-btn edit-btn"
-        onclick="openEditModal(this)">
-    ✎
-</button>
-
-                                    <button type="button"
-                                            class="action-btn delete-btn"
-                                            title="Hapus informasi"
-                                            aria-label="Hapus informasi"
-                                            onclick="confirmDelete('Penyebab Anemia')">⌫</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="number-cell">04</td>
-                            <td>
-                                <div class="info-title">Pencegahan Anemia</div>
-                            </td>
-                            <td>
-                                <div class="description">
-                                    Cara menjaga kesehatan dan mencegah anemia...
-                                </div>
-                            </td>
-                            <td class="date">24/10/2026</td>
-                            <td>
-                                <button type="button"
-        class="action-btn edit-btn"
-        onclick="openEditModal(this)">
-    ✎
-</button>
-
-                                    <button type="button"
-                                            class="action-btn delete-btn"
-                                            title="Hapus informasi"
-                                            aria-label="Hapus informasi"
-                                            onclick="confirmDelete('Pencegahan Anemia')">⌫</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="number-cell">05</td>
-                            <td>
-                                <div class="info-title">Penanganan Anemia</div>
-                            </td>
-                            <td>
-                                <div class="description">
-                                    Informasi umum mengenai penanganan anemia...
-                                </div>
-                            </td>
-                            <td class="date">24/10/2026</td>
-                            <td>
-                                <button type="button"
-        class="action-btn edit-btn"
-        onclick="openEditModal(this)">
-    ✎
-</button>
-
-                                    <button type="button"
-                                            class="action-btn delete-btn"
-                                            title="Hapus informasi"
-                                            aria-label="Hapus informasi"
-                                            onclick="confirmDelete('Penanganan Anemia')">⌫</button>
-                                </div>
-                            </td>
-                        </tr>
+                                        <form method="POST"
+                                              action="{{ route('admin.informasi-anemia.destroy', $item) }}"
+                                              data-judul="{{ $item->judul }}"
+                                              onsubmit="return konfirmasiHapus(this)">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    class="action-btn delete-btn"
+                                                    title="Hapus informasi"
+                                                    aria-label="Hapus {{ $item->judul }}">⌫</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
 
-                <div id="emptyState" class="empty-state" hidden>
-                    Informasi yang dicari tidak ditemukan.
+                <div id="emptyState" class="empty-state" @if ($daftar->isNotEmpty()) hidden @endif>
+                    @if ($daftar->isEmpty())
+                        Belum ada informasi. Klik "Tambah Informasi" untuk membuat yang pertama.
+                    @else
+                        Informasi yang dicari tidak ditemukan.
+                    @endif
                 </div>
             </div>
 
             <div class="table-footer">
                 <div class="table-info" id="tableInfo">
-                    Menampilkan 5 informasi
+                    Menampilkan {{ $daftar->count() }} informasi
                 </div>
 
                 <div class="pagination">
@@ -1313,7 +1166,6 @@ textarea.form-control {
                     <button class="page-btn" type="button" disabled>›</button>
                 </div>
             </div>
-
         </section>
 
         <footer class="footer-note">
@@ -1321,32 +1173,169 @@ textarea.form-control {
         </footer>
 
     </main>
+
 </div>
 
+
+<!-- POP-UP TAMBAH / EDIT INFORMASI -->
+<div class="modal-overlay"
+     id="infoModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modalTitle">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <div class="modal-heading">
+                <div class="modal-icon" id="modalIcon">＋</div>
+                <div>
+                    <h2 id="modalTitle">Tambah Informasi Anemia</h2>
+                    <p id="modalSubtitle">Isi informasi edukasi yang akan tampil di beranda.</p>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    onclick="tutupModal()"
+                    aria-label="Tutup pop-up">
+                &times;
+            </button>
+        </div>
+
+        <form id="infoForm" method="POST" action="{{ route('admin.informasi-anemia.store') }}">
+            @csrf
+            <input type="hidden" name="_method" value="PUT" id="methodField" disabled>
+            <input type="hidden" name="_id" value="{{ old('_id') }}" id="idField">
+
+            <div class="modal-body">
+
+                <div class="modal-error" id="modalError" role="alert"></div>
+
+                <div class="form-row form-group">
+                    <div>
+                        <label for="fKategori">
+                            Kategori <span class="required-mark">*</span>
+                        </label>
+                        <select id="fKategori" name="kategori" class="form-control" required>
+                            @foreach ($kategori as $kunci => $nama)
+                                <option value="{{ $kunci }}" @if (old('kategori') === $kunci) selected @endif>{{ $nama }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="fUrutan">Urutan</label>
+                        <input type="number"
+                               id="fUrutan"
+                               name="urutan"
+                               class="form-control"
+                               min="0"
+                               max="999"
+                               placeholder="Otomatis"
+                               value="{{ old('urutan') }}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fJudul">
+                        Judul Informasi <span class="required-mark">*</span>
+                    </label>
+                    <input type="text"
+                           id="fJudul"
+                           name="judul"
+                           class="form-control"
+                           placeholder="Contoh: Pengertian Anemia"
+                           maxlength="150"
+                           value="{{ old('judul') }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fDeskripsi">
+                        Deskripsi Informasi <span class="required-mark">*</span>
+                    </label>
+                    <textarea id="fDeskripsi"
+                              name="deskripsi"
+                              class="form-control"
+                              placeholder="Tuliskan deskripsi informasi anemia..."
+                              maxlength="5000"
+                              required>{{ old('deskripsi') }}</textarea>
+                    <p class="field-hint">
+                        Gunakan bahasa yang mudah dipahami pengunjung.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="fIkon">Ikon (emoji, opsional)</label>
+                    <input type="text"
+                           id="fIkon"
+                           name="ikon"
+                           class="form-control"
+                           placeholder="Contoh: 🥗"
+                           maxlength="16"
+                           value="{{ old('ikon') }}">
+                    <p class="field-hint">
+                        Dipakai pada kartu kategori Pencegahan. Kosongkan untuk ikon bawaan.
+                    </p>
+                </div>
+
+                <label class="check-row">
+                    <input type="checkbox" name="aktif" value="1" id="fAktif" @if (old('judul') === null || old('aktif')) checked @endif>
+                    Tampilkan di halaman pengunjung
+                </label>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="modal-btn modal-btn-cancel"
+                        onclick="tutupModal()">
+                    Batal
+                </button>
+                <button type="submit"
+                        class="modal-btn modal-btn-save">
+                    Simpan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
 <script>
-    // Pencarian judul dan deskripsi informasi
+    const URL_SIMPAN = @json(route('admin.informasi-anemia.store'));
+    const URL_UBAH = @json(url('/admin/informasi-anemia'));
+
     const searchInput = document.getElementById('searchInput');
     const tableBody = document.getElementById('infoTable');
     const emptyState = document.getElementById('emptyState');
     const tableInfo = document.getElementById('tableInfo');
 
+    const modal = document.getElementById('infoModal');
+    const form = document.getElementById('infoForm');
+    const methodField = document.getElementById('methodField');
+    const idField = document.getElementById('idField');
+    const modalError = document.getElementById('modalError');
+
+    // Pencarian judul, kategori, dan deskripsi
     function filterTable() {
         const keyword = searchInput.value.toLowerCase().trim();
         const rows = Array.from(tableBody.querySelectorAll('tr'));
         let visibleCount = 0;
 
-        rows.forEach(function(row) {
-            const text = row.innerText.toLowerCase();
-            const match = text.includes(keyword);
-
+        rows.forEach(function (row) {
+            const match = row.innerText.toLowerCase().includes(keyword);
             row.style.display = match ? '' : 'none';
-
             if (match) {
                 visibleCount++;
             }
         });
 
-        emptyState.hidden = visibleCount !== 0;
+        if (rows.length > 0) {
+            emptyState.hidden = visibleCount !== 0;
+            emptyState.textContent = 'Informasi yang dicari tidak ditemukan.';
+        }
 
         tableInfo.textContent = keyword
             ? 'Menampilkan ' + visibleCount + ' hasil pencarian'
@@ -1355,121 +1344,70 @@ textarea.form-control {
 
     searchInput.addEventListener('input', filterTable);
 
-    // Konfirmasi sebelum penghapusan.
-    // Fungsi ini belum menghapus data dari database.
-    function confirmDelete(title) {
-        alert(
-            'Informasi "' + title + '" dipilih untuk dihapus. ' +
-            'Fitur hapus database perlu dihubungkan ke route Laravel terlebih dahulu.'
+    // Konfirmasi sebelum menghapus
+    function konfirmasiHapus(formHapus) {
+        return confirm(
+            'Hapus informasi "' + formHapus.dataset.judul + '"? ' +
+            'Informasi ini juga akan hilang dari halaman pengunjung.'
         );
     }
-</script>
 
-<script>
-    let selectedEditRow = null;
-    
-    const editModal = document.getElementById('editModal');
-    const editInfoForm = document.getElementById('editInfoForm');
-    const editTitle = document.getElementById('editTitle');
-    const editDescription = document.getElementById('editDescription');
-    const modalError = document.getElementById('modalError');
+    // data = null untuk tambah, objek informasi untuk edit.
+    // pertahankan = true: pakai isian yang sudah ada (setelah validasi server gagal).
+    function bukaModal(data, pertahankan) {
+        const edit = !!(data && data.id);
 
-    // Membuka pop-up dan mengambil data dari baris yang dipilih
-    function openEditModal(button) {
-        selectedEditRow = button.closest('tr');
+        form.action = edit ? URL_UBAH + '/' + data.id : URL_SIMPAN;
+        methodField.disabled = !edit;
+        idField.value = edit ? data.id : '';
 
-        if (!selectedEditRow) return;
+        document.getElementById('modalTitle').textContent =
+            edit ? 'Edit Informasi Anemia' : 'Tambah Informasi Anemia';
+        document.getElementById('modalSubtitle').textContent = edit
+            ? 'Perbarui informasi edukasi anemia dengan mudah.'
+            : 'Isi informasi edukasi yang akan tampil di beranda.';
+        document.getElementById('modalIcon').textContent = edit ? '✎' : '＋';
 
-        const titleElement =
-            selectedEditRow.querySelector('.info-title');
+        if (!pertahankan) {
+            document.getElementById('fKategori').value = edit ? data.kategori : 'penyebab';
+            document.getElementById('fUrutan').value = edit && data.urutan !== null ? data.urutan : '';
+            document.getElementById('fJudul').value = edit ? data.judul : '';
+            document.getElementById('fDeskripsi').value = edit ? data.deskripsi : '';
+            document.getElementById('fIkon').value = edit && data.ikon ? data.ikon : '';
+            document.getElementById('fAktif').checked = edit ? !!data.aktif : true;
+            modalError.classList.remove('show');
+        }
 
-        const descriptionElement =
-            selectedEditRow.querySelector('.description');
-
-        editTitle.value = titleElement
-            ? titleElement.textContent.trim()
-            : '';
-
-        editDescription.value = descriptionElement
-            ? descriptionElement.textContent.trim()
-            : '';
-
-        modalError.classList.remove('show');
-        editModal.classList.add('show');
+        modal.classList.add('show');
         document.body.style.overflow = 'hidden';
-
-        // Fokus ke kolom judul setelah pop-up terbuka
-        setTimeout(() => editTitle.focus(), 100);
+        setTimeout(function () { document.getElementById('fJudul').focus(); }, 100);
     }
 
-    // Menutup pop-up
-    function closeEditModal() {
-        editModal.classList.remove('show');
+    function tutupModal() {
+        modal.classList.remove('show');
         document.body.style.overflow = '';
         modalError.classList.remove('show');
-        selectedEditRow = null;
     }
 
-    // Menutup jika area gelap di luar pop-up diklik
-    editModal.addEventListener('click', function(event) {
-        if (event.target === editModal) {
-            closeEditModal();
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            tutupModal();
         }
     });
 
-    // Menutup dengan tombol Escape
-    document.addEventListener('keydown', function(event) {
-        if (
-            event.key === 'Escape' &&
-            editModal.classList.contains('show')
-        ) {
-            closeEditModal();
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('show')) {
+            tutupModal();
         }
     });
 
-    // Menyimpan perubahan pada tabel yang sedang ditampilkan
-    editInfoForm.addEventListener('submit', function(event) {
-        event.preventDefault();
-
-        const newTitle = editTitle.value.trim();
-        const newDescription = editDescription.value.trim();
-
-        if (!newTitle || !newDescription) {
-            modalError.textContent =
-                'Judul dan deskripsi informasi wajib diisi.';
-            modalError.classList.add('show');
-            return;
-        }
-
-        if (!selectedEditRow) return;
-
-        const titleElement =
-            selectedEditRow.querySelector('.info-title');
-
-        const descriptionElement =
-            selectedEditRow.querySelector('.description');
-
-        if (titleElement && descriptionElement) {
-            // textContent mencegah input diperlakukan sebagai HTML
-            titleElement.textContent = newTitle;
-            descriptionElement.textContent = newDescription;
-
-            // Perbarui pencarian jika kolom pencarian digunakan
-            if (typeof filterTable === 'function') {
-                filterTable();
-            }
-
-            closeEditModal();
-
-            // Notifikasi berhasil untuk perubahan di tampilan
-            alert(
-                'Informasi berhasil diperbarui pada tampilan tabel.'
-            );
-        }
-    });
+    @if ($errors->any())
+        // Validasi server gagal: buka kembali pop-up dengan isian sebelumnya
+        modalError.textContent = @json($errors->first());
+        modalError.classList.add('show');
+        bukaModal({ id: @json(old('_id') ?: null) }, true);
+    @endif
 </script>
-</body>
-</html>
 
 </body>
 </html>

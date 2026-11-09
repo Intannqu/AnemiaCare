@@ -818,6 +818,25 @@
             box-shadow: 0 5px 15px rgba(0,0,0,.08);
         }
 
+        .symptom-icon img {
+            width: 75%;
+            height: 75%;
+            object-fit: contain;
+        }
+
+        .symptom-intro {
+
+            max-width: 780px;
+
+            margin: -12px 0 28px;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            color: #444;
+        }
+
         .symptom p {
 
             font-size: 14px;
@@ -915,6 +934,17 @@
             line-height: 1.6;
         }
 
+        .cause-title {
+
+            display: block;
+
+            margin-bottom: 4px;
+
+            font-size: 16px;
+
+            color: #3a1a20;
+        }
+
 
         /* ==================================================
            PENCEGAHAN
@@ -997,44 +1027,66 @@
             font-size: 16px;
 
             line-height: 1.5;
+
+            padding: 0 18px;
+        }
+
+        .prevention-card p {
+
+            margin-top: 8px;
+
+            padding: 0 20px;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            color: #666;
         }
 
 
         /* ==================================================
-           FOOTER
+           INFORMASI LAINNYA
         ================================================== */
 
-        footer {
-
-            background: #171717;
-
-            color: white;
-
-            padding: 35px 30px;
+        .others {
+            background: #fff5f6;
         }
 
-        .footer-container {
+        .other-list {
 
-            max-width: 1200px;
+            display: grid;
 
-            margin: auto;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
+            gap: 24px;
         }
 
-        .footer-logo {
-            color: #ffb7c0;
+        .other-card {
+
+            padding: 24px;
+
+            background: #fff;
+
+            border: 1px solid #f0d4d8;
+
+            border-radius: 16px;
         }
 
-        .footer-text {
+        .other-card h3 {
 
-            font-size: 13px;
+            margin-bottom: 8px;
 
-            color: #ccc;
+            font-size: 17px;
+        }
+
+        .other-card p {
+
+            font-size: 14.5px;
+
+            line-height: 1.7;
+
+            color: #444;
         }
 
 
@@ -1161,15 +1213,6 @@
                 font-size: 14px;
             }
 
-            .footer-container {
-
-                flex-direction: column;
-
-                gap: 15px;
-
-                text-align: center;
-            }
-
 
             /* POPUP HP */
 
@@ -1194,6 +1237,14 @@
 
 
 <body>
+
+@php
+    $pengertian = $informasi->get('pengertian', collect())->first();
+    $gejalaInfo = $informasi->get('gejala', collect())->first();
+    $penyebab = $informasi->get('penyebab', collect());
+    $pencegahan = $informasi->get('pencegahan', collect());
+    $lainnya = $informasi->get('lainnya', collect());
+@endphp
 
 
 <!-- ==================================================
@@ -1240,7 +1291,13 @@
 
         <!-- FORM -->
 
-        <form id="loginForm">
+        <form id="loginForm" method="POST" action="{{ route('login.proses') }}">
+
+            @csrf
+
+            @error('email')
+                <p class="login-error" role="alert" style="color:#b42332;font-size:14px;margin-bottom:12px;">{{ $message }}</p>
+            @enderror
 
 
             <!-- USERNAME -->
@@ -1249,15 +1306,16 @@
 
                 <label for="loginUsername">
 
-                    Email atau Username
+                    Email
 
                 </label>
 
                 <input
-                    type="text"
+                    type="email"
                     id="loginUsername"
-                    name="username"
-                    placeholder="Masukkan email atau username"
+                    name="email"
+                    value="{{ old('email') }}"
+                    placeholder="Masukkan email"
                     required
                 >
 
@@ -1287,7 +1345,7 @@
 
             <!-- OPTIONS -->
 
-            <div class="login-options">
+            {{-- <div class="login-options">
 
 
                 <label class="remember-login">
@@ -1312,7 +1370,7 @@
                 </a>
 
 
-            </div>
+            </div> --}}
 
 
             <!-- LOGIN -->
@@ -1338,77 +1396,7 @@
      NAVBAR
 ================================================== -->
 
-<header class="navbar">
-
-    <div class="nav-container">
-
-
-        <!-- LOGO -->
-
-        <a
-            href="{{ route('home') }}"
-            class="logo"
-        >
-
-            <div class="logo-icon"></div>
-
-            <div class="logo-text">
-
-                AnemiaCare
-
-                <small>
-                    Kenali Gejala. Jaga Kesehatanmu
-                </small>
-
-            </div>
-
-        </a>
-
-
-        <!-- MENU -->
-
-        <nav class="nav-menu">
-
-            <a
-                href="{{ route('home') }}"
-                class="nav-link"
-            >
-                Informasi Anemia
-            </a>
-
-
-            <a
-                href="{{ route('tentang.sistem') }}"
-                class="nav-link"
-            >
-                Tentang Sistem
-            </a>
-
-
-            <a
-                href="{{ route('skrining') }}"
-                class="nav-link"
-            >
-                Skrining Anemia
-            </a>
-
-        </nav>
-
-
-        <!-- LOGIN ADMIN -->
-
-        <button
-            type="button"
-            class="login-admin"
-            id="openLoginModal"
-        >
-            Login Admin
-        </button>
-
-
-    </div>
-
-</header>
+@include('partials.navbar', ['active' => 'home', 'loginModal' => true])
 
 
 <!-- ==================================================
@@ -1476,7 +1464,7 @@
         <div class="hero-image">
 
             <img
-                src="hero-woman.png"
+                src="{{ asset('images/bg-depan.png') }}"
                 alt="Ilustrasi gejala anemia"
             >
 
@@ -1501,11 +1489,13 @@
     <div class="container">
 
 
+        @if ($pengertian)
+
         <div class="anemia-card">
 
 
             <img
-                src="anemia-woman.png"
+                src="{{ asset('images/ilus-anemia.png') }}"
                 alt="Ilustrasi anemia"
             >
 
@@ -1513,25 +1503,20 @@
             <div>
 
                 <h2>
-                    Apa itu Anemia?
+                    {{ $pengertian->judul }}
                 </h2>
 
 
                 <p>
-
-                    Anemia adalah suatu kejadian dimana
-                    tubuh memiliki jumlah sel darah merah
-                    (eritrosit) yang terlalu sedikit, dimana
-                    sel darah merah mengandung hemoglobin
-                    (Hb) yang berfungsi sebagai pembawa
-                    oksigen ke seluruh jaringan tubuh
-
+                    {!! nl2br(e($pengertian->deskripsi)) !!}
                 </p>
 
             </div>
 
 
         </div>
+
+        @endif
 
 
         <!-- GEJALA -->
@@ -1546,13 +1531,20 @@
             </h2>
 
 
+            @if ($gejalaInfo)
+                <p class="symptom-intro">
+                    {!! nl2br(e($gejalaInfo->deskripsi)) !!}
+                </p>
+            @endif
+
+
             <div class="symptoms">
 
 
                 <div class="symptom">
 
                     <div class="symptom-icon">
-                        🧍
+                        <img src="{{ asset('images/kelemahan.png') }}" alt="Kelemahan dan kelelahan">
                     </div>
 
                     <p>
@@ -1565,7 +1557,7 @@
                 <div class="symptom">
 
                     <div class="symptom-icon">
-                        💓
+                        <img src="{{ asset('images/jantung.png') }}" alt="Jantung berdebar">
                     </div>
 
                     <p>
@@ -1578,7 +1570,7 @@
                 <div class="symptom">
 
                     <div class="symptom-icon">
-                        😮‍💨
+                        <img src="{{ asset('images/sesak.png') }}" alt="Sesak napas">
                     </div>
 
                     <p>
@@ -1591,7 +1583,7 @@
                 <div class="symptom">
 
                     <div class="symptom-icon">
-                        😟
+                        <img src="{{ asset('images/pucat.png') }}" alt="Pucat">
                     </div>
 
                     <p>
@@ -1604,7 +1596,7 @@
                 <div class="symptom">
 
                     <div class="symptom-icon">
-                        🤕
+                        <img src="{{ asset('images/pusing.png') }}" alt="Pusing">
                     </div>
 
                     <p>
@@ -1617,7 +1609,7 @@
                 <div class="symptom">
 
                     <div class="symptom-icon">
-                        🩺
+                        <img src="{{ asset('images/hipotensi.png') }}" alt="Hipotensi">
                     </div>
 
                     <p>
@@ -1630,7 +1622,7 @@
                 <div class="symptom">
 
                     <div class="symptom-icon">
-                        🩸
+                        <img src="{{ asset('images/perubahan.png') }}" alt="Perubahan warna tinja">
                     </div>
 
                     <p>
@@ -1653,6 +1645,8 @@
      PENYEBAB ANEMIA
 ================================================== -->
 
+@if ($penyebab->isNotEmpty())
+
 <section class="section causes">
 
     <div class="container">
@@ -1665,75 +1659,29 @@
 
         <div class="cause-box">
 
+            @foreach ($penyebab as $item)
 
-            <div class="cause">
+                <div class="cause">
 
-                <div class="cause-number">
-                    1
+                    <div class="cause-number">
+                        {{ $loop->iteration }}
+                    </div>
+
+                    <div>
+
+                        <strong class="cause-title">
+                            {{ $item->judul }}
+                        </strong>
+
+                        <p>
+                            {!! nl2br(e($item->deskripsi)) !!}
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <p>
-
-                    Hilangnya darah dari pembuluh darah
-                    (Pendarahan). Anemia dapat disebabkan
-                    oleh hematemesis, melena atau perdarahan
-                    yang terjadi dalam rongga abdomen,
-                    toraks, usus, dan jaringan lunak.
-
-                </p>
-
-            </div>
-
-
-            <div class="cause">
-
-                <div class="cause-number">
-                    2
-                </div>
-
-                <p>
-
-                    Anemia akibat peningkatan destruksi atau
-                    kerusakan sel darah merah (eritrosit)
-                    terjadi ketika penghancuran eritrosit
-                    melebihi kemampuan sumsum tulang untuk
-                    memproduksi eritrosit baru. Kondisi tersebut
-                    dapat disebabkan oleh peningkatan aktivitas
-                    Sistem Retikuloendotelial (Reticuloendothelial
-                    System/RES), terutama di limpa dan hati,
-                    yang berperan dalam menghancurkan eritrosit
-                    yang abnormal atau rusak. Contoh anemia
-                    yang termasuk dalam kelompok ini adalah
-                    anemia hemolitik dan anemia sel sabit
-                    (sickle cell anemia).
-
-                </p>
-
-            </div>
-
-
-            <div class="cause">
-
-                <div class="cause-number">
-                    3
-                </div>
-
-                <p>
-
-                    Anemia karena menurunnya produksi sel darah
-                    merah, anemia tersebut dapat disebabkan
-                    karena kekurangan unsur penyusun sel darah
-                    merah (asam folat, vitamin B12 dan zat besi),
-                    gangguan fungsi sum-sum tulang seperti adanya
-                    tumor, pengobatan, toksin serta berkurangnya
-                    eritropoitin (pada penyakit ginjal kronik).
-                    Contohnya yaitu anemia defisiensi besi,
-                    anemia megaloblastik, anemia aplastik.
-
-                </p>
-
-            </div>
-
+            @endforeach
 
         </div>
 
@@ -1741,10 +1689,14 @@
 
 </section>
 
+@endif
+
 
 <!-- ==================================================
      PENCEGAHAN
 ================================================== -->
+
+@if ($pencegahan->isNotEmpty())
 
 <section
     class="section prevention"
@@ -1763,63 +1715,25 @@
 
         <div class="prevention-list">
 
+            @foreach ($pencegahan as $item)
 
-            <div class="prevention-card">
+                <div class="prevention-card">
 
-                <div class="prevention-icon">
-                    🥗
+                    <div class="prevention-icon">
+                        {{ $item->ikon ?: '🩺' }}
+                    </div>
+
+                    <h3>
+                        {{ $item->judul }}
+                    </h3>
+
+                    <p>
+                        {{ $item->deskripsi }}
+                    </p>
+
                 </div>
 
-                <h3>
-
-                    Konsumsi
-                    <br>
-                    Makanan
-                    <br>
-                    Bergizi
-
-                </h3>
-
-            </div>
-
-
-            <div class="prevention-card">
-
-                <div class="prevention-icon">
-                    💊
-                </div>
-
-                <h3>
-
-                    Konsumsi
-                    <br>
-                    Tablet
-                    <br>
-                    Tambah
-                    <br>
-                    Darah
-
-                </h3>
-
-            </div>
-
-
-            <div class="prevention-card">
-
-                <div class="prevention-icon">
-                    🏸
-                </div>
-
-                <h3>
-
-                    Rutin
-                    <br>
-                    Olahraga
-
-                </h3>
-
-            </div>
-
+            @endforeach
 
         </div>
 
@@ -1827,43 +1741,57 @@
 
 </section>
 
+@endif
+
+
+@if ($lainnya->isNotEmpty())
+
+<!-- ==================================================
+     INFORMASI LAINNYA
+================================================== -->
+
+<section class="section others" id="lainnya">
+
+    <div class="container">
+
+
+        <h2 class="section-title">
+            Informasi Lainnya
+        </h2>
+
+
+        <div class="other-list">
+
+            @foreach ($lainnya as $item)
+
+                <article class="other-card">
+
+                    <h3>
+                        {{ $item->judul }}
+                    </h3>
+
+                    <p>
+                        {!! nl2br(e($item->deskripsi)) !!}
+                    </p>
+
+                </article>
+
+            @endforeach
+
+        </div>
+
+    </div>
+
+</section>
+
+@endif
+
 
 <!-- ==================================================
      FOOTER
 ================================================== -->
 
-<footer>
-
-    <div class="footer-container">
-
-
-        <div class="logo footer-logo">
-
-            <div class="logo-icon"></div>
-
-            <div class="logo-text">
-
-                AnemiaCare
-
-                <small>
-                    Kenali Gejala. Jaga Kesehatanmu
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-text">
-
-            Sistem Deteksi Dini Penyakit Anemia
-
-        </div>
-
-
-    </div>
-
-</footer>
+@include('partials.footer')
 
 
 <!-- ==================================================
@@ -1958,13 +1886,13 @@ document.addEventListener("DOMContentLoaded", function () {
        FORM LOGIN
     ============================================== */
 
-    loginForm.addEventListener("submit", function (event) {
+    if (new URLSearchParams(window.location.search).has("login")) {
 
-        event.preventDefault();
+        loginModal.style.display = "flex";
 
-        alert("Form login berhasil dikirim.");
+        document.body.style.overflow = "hidden";
 
-    });
+    }
 
 
 });

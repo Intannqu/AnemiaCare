@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -485,37 +484,7 @@
 <body>
 
     <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="navbar-container">
-
-            <a href="{{ route('home') }}" class="logo">
-                <div class="logo-symbol">♡</div>
-                <div>
-                    <div class="logo-name">Anemia<span>Care</span></div>
-                    <div class="logo-tagline">
-                        Kenali Gejalanya. Jaga Kesehatanmu
-                    </div>
-                </div>
-            </a>
-
-            <nav class="nav-menu">
-                <a href="{{ route('home') }}" class="nav-link">
-                    Informasi Anemia
-                </a>
-
-                <a href="{{ route('tentang.sistem') }}" class="nav-link">
-                    Tentang Sistem
-                </a>
-
-                <a href="{{ route('skrining') }}" class="nav-link active">
-                    Skrining Anemia
-                </a>
-            </nav>
-
-            <a href="#" class="login-button">Login Admin</a>
-
-        </div>
-    </header>
+    @include('partials.navbar', ['active' => 'skrining', 'loginModal' => false])
 
     <!-- KONTEN -->
     <main class="page-container">
@@ -543,7 +512,7 @@
 
                             <div class="form-field">
                                 <label for="nama">Nama</label>
-                                <input type="text" id="nama" name="nama"
+                                <input type="text" id="nama" name="nama" value="{{ old('nama') }}"
                                     placeholder="Tulis Nama Anda">
                             </div>
 
@@ -610,8 +579,8 @@
                                     Apakah anda sering merasa sesak napas
                                 </div>
                                 <div class="radio-group">
-                                    <label><input type="radio" name="sesak_nafas" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="sesak_nafas" value="Tidak"> Tidak</label>
+                                    <label><input type="radio" name="sesak_napas" value="Ya"> Ya</label>
+                                    <label><input type="radio" name="sesak_napas" value="Tidak"> Tidak</label>
                                 </div>
                             </div>
 
@@ -721,6 +690,10 @@
         </div>
     </main>
 
+    <form id="form-skrining" method="POST" action="{{ route('skrining.proses') }}" hidden>
+        @csrf
+    </form>
+
     <!-- JAVASCRIPT -->
     <script>
         function hitungUsia() {
@@ -787,7 +760,7 @@
             const daftarGejala = [
                 'kelemahan_kelelahan',
                 'jantung_berdebar',
-                'sesak_nafas',
+                'sesak_napas',
                 'pucat',
                 'pusing',
                 'hipotensi',
@@ -809,10 +782,33 @@
                 }
             }
 
-            tampilkanPesan(
-                'Data sudah lengkap. Proses prediksi Naive Bayes belum dihubungkan ke halaman ini.'
-            );
+            const form = document.getElementById('form-skrining');
+            const kirim = {
+                nama: nama,
+                jenis_kelamin: jenisKelamin,
+                tanggal_lahir: tanggalLahir
+            };
+
+            daftarGejala.forEach(function (gejala) {
+                kirim[gejala] = document.querySelector(
+                    'input[name="' + gejala + '"]:checked'
+                ).value;
+            });
+
+            Object.keys(kirim).forEach(function (kunci) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = kunci;
+                input.value = kirim[kunci];
+                form.appendChild(input);
+            });
+
+            form.submit();
         }
+
+        @if ($errors->any())
+            tampilkanPesan(@json($errors->first()));
+        @endif
     </script>
 
 </body>

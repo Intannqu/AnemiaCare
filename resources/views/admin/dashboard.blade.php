@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -650,57 +649,7 @@
 <div class="app">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <a class="brand" href="{{ url('/admin/dashboard') }}">
-            <div class="brand-name">
-                <span class="brand-mark">♥</span>
-                <strong>AnemiaCare</strong>
-            </div>
-            <small>Kenali Gejalanya, Jaga Kesehatanmu</small>
-        </a>
-
-        <div class="nav-label">Menu utama</div>
-
-        <nav class="menu" aria-label="Navigasi admin">
-            <a href="{{ url('/admin/dashboard') }}" class="active">
-                <span class="nav-icon">▦</span>
-                Dashboard
-            </a>
-
-            <a href="{{ url('/admin/informasi-anemia') }}">
-                <span class="nav-icon">♡</span>
-                Informasi Anemia
-            </a>
-
-            <a href="{{ url('/admin/data-gejala') }}">
-                <span class="nav-icon">☷</span>
-                Data Gejala
-            </a>
-
-            <a href="{{ url('/admin/riwayat-pasien') }}">
-                <span class="nav-icon">◷</span>
-                Riwayat Deteksi
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="profile">
-                <div class="avatar">A</div>
-
-                <div class="profile-info">
-                    <strong>{{ Auth::user()->name ?? 'Admin' }}</strong>
-                    <span>Administrator</span>
-                </div>
-            </div>
-
-            <a class="logout" href="{{ url('/logout') }}">
-                <span>↪</span>
-                Keluar dari akun
-            </a>
-        </div>
-
-    </aside>
+    @include('admin.partials.sidebar', ['active' => 'dashboard'])
 
     <!-- KONTEN UTAMA -->
     <main class="main">
@@ -748,7 +697,7 @@
                     <span class="stat-icon icon-total">▦</span>
                 </div>
 
-                <div class="stat-number">788</div>
+                <div class="stat-number">{{ number_format($total) }}</div>
                 <div class="stat-note">Total aktivitas deteksi tercatat</div>
             </article>
 
@@ -758,7 +707,7 @@
                     <span class="stat-icon icon-positive">♡</span>
                 </div>
 
-                <div class="stat-number">44</div>
+                <div class="stat-number">{{ number_format($anemia) }}</div>
                 <div class="stat-note">Hasil skrining positif</div>
             </article>
 
@@ -768,7 +717,7 @@
                     <span class="stat-icon icon-negative">✓</span>
                 </div>
 
-                <div class="stat-number">744</div>
+                <div class="stat-number">{{ number_format($tidakAnemia) }}</div>
                 <div class="stat-note">Hasil skrining negatif</div>
             </article>
 
@@ -784,13 +733,13 @@
                         <p>Jumlah skrining per bulan</p>
                     </div>
 
-                    <span class="period">Jan – Agu</span>
+                    <span class="period">{{ $bulanan[0]['label'] }} – {{ end($bulanan)['label'] }} {{ now()->year }}</span>
                 </div>
 
                 <div class="chart-wrap">
                     <svg viewBox="0 0 620 250"
                          role="img"
-                         aria-label="Grafik tren skrining Januari sampai Agustus">
+                         aria-label="Grafik tren skrining per bulan">
 
                         <defs>
                             <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
@@ -807,40 +756,41 @@
                             <line class="grid-line" x1="44" y1="205" x2="600" y2="205"/>
                         </g>
 
+                        @php
+                            $puncak = max(array_column($bulanan, 'jumlah'));
+                            $skala = max(4, (int) ceil($puncak / 4) * 4);
+                            $jumlahBulan = count($bulanan);
+                            $titik = [];
+
+                            foreach ($bulanan as $indeks => $bulan) {
+                                $titik[] = [
+                                    'x' => round($jumlahBulan > 1 ? 55 + 525 * $indeks / ($jumlahBulan - 1) : 317.5, 1),
+                                    'y' => round(205 - ($bulan['jumlah'] / $skala) * 180, 1),
+                                    'label' => $bulan['label'],
+                                ];
+                            }
+
+                            $garis = collect($titik)->map(fn ($t) => $t['x'] . ',' . $t['y'])->implode(' ');
+                            $area = 'M' . $titik[0]['x'] . ' ' . $titik[0]['y']
+                                . collect(array_slice($titik, 1))->map(fn ($t) => ' L' . $t['x'] . ' ' . $t['y'])->implode('')
+                                . ' L' . end($titik)['x'] . ' 205 L' . $titik[0]['x'] . ' 205 Z';
+                        @endphp
                         <g class="axis-label" text-anchor="end">
-                            <text x="35" y="29">40</text>
-                            <text x="35" y="74">30</text>
-                            <text x="35" y="119">20</text>
-                            <text x="35" y="164">10</text>
-                            <text x="35" y="209">0</text>
+                            @foreach ([0, 1, 2, 3, 4] as $langkah)
+                                <text x="35" y="{{ 209 - $langkah * 45 }}">{{ (int) ($skala * $langkah / 4) }}</text>
+                            @endforeach
                         </g>
-
-                        <path class="trend-area"
-                              d="M55 196 L130 187 L205 187 L280 174 L355 151 L430 123 L505 86 L580 42 L580 205 L55 205 Z"/>
-
-                        <polyline class="trend-line"
-                                  points="55,196 130,187 205,187 280,174 355,151 430,123 505,86 580,42"/>
-
+                        <path class="trend-area" d="{{ $area }}"/>
+                        <polyline class="trend-line" points="{{ $garis }}"/>
                         <g>
-                            <circle class="point" cx="55" cy="196" r="4"/>
-                            <circle class="point" cx="130" cy="187" r="4"/>
-                            <circle class="point" cx="205" cy="187" r="4"/>
-                            <circle class="point" cx="280" cy="174" r="4"/>
-                            <circle class="point" cx="355" cy="151" r="4"/>
-                            <circle class="point" cx="430" cy="123" r="4"/>
-                            <circle class="point" cx="505" cy="86" r="4"/>
-                            <circle class="point" cx="580" cy="42" r="4"/>
+                            @foreach ($titik as $t)
+                                <circle class="point" cx="{{ $t['x'] }}" cy="{{ $t['y'] }}" r="4"/>
+                            @endforeach
                         </g>
-
                         <g class="axis-label" text-anchor="middle">
-                            <text x="55" y="231">Jan</text>
-                            <text x="130" y="231">Feb</text>
-                            <text x="205" y="231">Mar</text>
-                            <text x="280" y="231">Apr</text>
-                            <text x="355" y="231">Mei</text>
-                            <text x="430" y="231">Jun</text>
-                            <text x="505" y="231">Jul</text>
-                            <text x="580" y="231">Agu</text>
+                            @foreach ($titik as $t)
+                                <text x="{{ $t['x'] }}" y="231">{{ $t['label'] }}</text>
+                            @endforeach
                         </g>
                     </svg>
                 </div>
@@ -863,19 +813,19 @@
 
                     <div class="result-row">
                         <span class="result-name">Mengarah anemia</span>
-                        <span class="result-count">44</span>
+                        <span class="result-count">{{ number_format($anemia) }}</span>
 
                         <div class="progress">
-                            <span class="progress-positive"></span>
+                            <span class="progress-positive" style="width: {{ $persenAnemia }}%"></span>
                         </div>
                     </div>
 
                     <div class="result-row">
                         <span class="result-name">Tidak mengarah anemia</span>
-                        <span class="result-count">744</span>
+                        <span class="result-count">{{ number_format($tidakAnemia) }}</span>
 
                         <div class="progress">
-                            <span class="progress-negative"></span>
+                            <span class="progress-negative" style="width: {{ $persenTidakAnemia }}%"></span>
                         </div>
                     </div>
 

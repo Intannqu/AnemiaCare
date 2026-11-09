@@ -1,8 +1,12 @@
 <?php
 
-
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InformasiAnemiaController;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\RiwayatController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SkriningController;
 use Illuminate\Support\Facades\Route;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -10,15 +14,11 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-
 // =========================
 // INFORMASI ANEMIA / HOME
 // =========================
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
-
+Route::get('/', HomeController::class)->name('home');
 
 // =========================
 // TENTANG SISTEM
@@ -28,62 +28,43 @@ Route::get('/tentang-sistem', function () {
     return view('tentang-sistem');
 })->name('tentang.sistem');
 
-
 // =========================
-// SKRINING ANEMIA
-// =========================
-
-Route::get('/skrining', function () {
-    return view('skrining');
-})->name('skrining');
-
-
-// =========================
-// HASIL DETEKSI
+// SKRINING & HASIL DETEKSI (terbuka tanpa login)
 // =========================
 
-
-Route::get('/hasil-deteksi', function () {
-
-    $data = [
-        'hasil' => request('hasil', 'tidak_anemia'),
-        'nama' => request('nama', 'Nama Pasien'),
-        'jenis_kelamin' => request('jenis_kelamin', 'Laki-laki'),
-        'usia' => request('usia', 20),
-        'tanggal_lahir' => request('tanggal_lahir', '24 September 2003'),
-
-        'gejala' => [
-            'kelemahan_kelelahan' => 'Tidak',
-            'jantung_berdebar' => 'Ya',
-            'sesak_nafas' => 'Tidak',
-            'pucat' => 'Tidak',
-            'pusing' => 'Tidak',
-            'perubahan_warna_tinja' => 'Tidak',
-            'hipotensi' => 'Tidak',
-        ],
-    ];
-
-    return view('hasil-deteksi', compact('data'));
-
-})->name('hasil.deteksi');
+Route::get('/skrining', [SkriningController::class, 'create'])->name('skrining');
+Route::post('/skrining', [SkriningController::class, 'store'])
+    ->middleware('throttle:30,1')
+    ->name('skrining.proses');
+Route::get('/hasil-deteksi/{screening}', [SkriningController::class, 'show'])->name('hasil.deteksi');
 
 // =========================
-// DASHBOARD ADMIN
+// LOGIN & LOGOUT ADMIN
 // =========================
 
-Route::get('/admin/dashboard', function () {
-    return view('admin.dashboard');
-});
+Route::get('/login', [LoginController::class, 'create'])->name('login');
+Route::post('/login', [LoginController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('login.proses');
+Route::match(['get', 'post'], '/logout', [LoginController::class, 'destroy'])->name('logout');
 
-// Halaman Informasi Anemia Admin
-Route::get('/admin/informasi-anemia', function () {
-    return view('admin.informasi-anemia');
-});
+// =========================
+// ADMIN
+// =========================
 
-Route::get('/admin/data-gejala', function () {
-    return view('admin.data-gejala');
-});
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
-Route::get('/admin/riwayat-pasien', function () {
-    return view('admin.riwayat-pasien');
+    Route::get('/informasi-anemia', [InformasiAnemiaController::class, 'index'])->name('informasi-anemia');
+    Route::post('/informasi-anemia', [InformasiAnemiaController::class, 'store'])->name('informasi-anemia.store');
+    Route::put('/informasi-anemia/{informasi}', [InformasiAnemiaController::class, 'update'])->name('informasi-anemia.update');
+    Route::delete('/informasi-anemia/{informasi}', [InformasiAnemiaController::class, 'destroy'])->name('informasi-anemia.destroy');
+
+    Route::get('/data-gejala', function () {
+        return view('admin.data-gejala');
+    })->name('data-gejala');
+
+    Route::get('/riwayat-pasien', [RiwayatController::class, 'index'])->name('riwayat');
+    Route::delete('/riwayat-pasien/{screening}', [RiwayatController::class, 'destroy'])->name('riwayat.destroy');
+    Route::post('/riwayat-pasien/hapus', [RiwayatController::class, 'destroyMany'])->name('riwayat.destroy-many');
 });

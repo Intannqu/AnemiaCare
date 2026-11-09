@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -506,76 +505,32 @@
 <body>
 
     @php
-        /*
-         * Nilai default untuk pratinjau halaman.
-         * Nanti data ini dihubungkan ke hasil deteksi yang sebenarnya.
-         */
-        $hasil = request('hasil', 'negatif') === 'positif'
-            ? 'positif'
-            : 'negatif';
+        $hasil = $screening->isAnemia() ? 'positif' : 'negatif';
 
-        $nama = request('nama', 'Nama Pasien');
-        $jenisKelamin = request('jenis_kelamin', 'Belum diisi');
-        $usia = request('usia', 'Belum diisi');
-        $tanggalLahir = request('tanggal_lahir', 'Belum diisi');
+        $nama = $screening->nama;
+        $jenisKelamin = $screening->jenis_kelamin;
+        $usia = $screening->usia . ' tahun';
+        $tanggalLahir = $screening->tanggal_lahir->locale('id')->translatedFormat('d F Y');
 
         $gejala = [
             'kelemahan_kelelahan' => 'Apakah anda sering merasakan kelemahan dan kelelahan',
             'jantung_berdebar' => 'Apakah anda merasakan jantung berdebar-debar (palpitasi)',
-            'sesak_nafas' => 'Apakah anda sering merasa sesak napas',
+            'sesak_napas' => 'Apakah anda sering merasa sesak napas',
             'pucat' => 'Apakah anda terlihat pucat',
             'pusing' => 'Apakah anda sering merasakan pusing',
             'perubahan_warna_tinja' => 'Apakah anda sering mengalami perubahan warna tinja',
             'hipotensi' => 'Apakah anda mengalami hipotensi (tekanan darah rendah)',
         ];
 
-        $jawaban = request()->input('gejala', [
-            'kelemahan_kelelahan' => 'Tidak',
-            'jantung_berdebar' => 'Ya',
-            'sesak_nafas' => 'Tidak',
-            'pucat' => 'Tidak',
-            'pusing' => 'Tidak',
-            'perubahan_warna_tinja' => 'Tidak',
-            'hipotensi' => 'Tidak',
-        ]);
-
-        if (!is_array($jawaban)) {
-            $jawaban = [];
-        }
+        $jawaban = collect($gejala)
+            ->mapWithKeys(fn ($pertanyaan, $kode) => [
+                $kode => (int) ($screening->fitur[$kode] ?? 0) === 1 ? 'Ya' : 'Tidak',
+            ])
+            ->all();
     @endphp
 
     <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="navbar-container">
-
-            <a href="{{ route('home') }}" class="logo">
-                <div class="logo-symbol">♡</div>
-                <div>
-                    <div class="logo-name">Anemia<span>Care</span></div>
-                    <div class="logo-tagline">
-                        Kenali Gejalanya. Jaga Kesehatanmu
-                    </div>
-                </div>
-            </a>
-
-            <nav class="nav-menu">
-                <a href="{{ route('home') }}" class="nav-link">
-                    Informasi Anemia
-                </a>
-
-                <a href="{{ route('tentang.sistem') }}" class="nav-link">
-                    Tentang Sistem
-                </a>
-
-                <a href="{{ route('skrining') }}" class="nav-link active">
-                    Skrining Anemia
-                </a>
-            </nav>
-
-            <a href="#" class="login-button">Login Admin</a>
-
-        </div>
-    </header>
+    @include('partials.navbar', ['active' => 'skrining', 'loginModal' => false])
 
     <!-- KONTEN HALAMAN -->
     <main class="page-container">
@@ -585,7 +540,7 @@
         <!-- HASIL DETEKSI -->
         <section class="result-card">
 
-            @if($data['hasil'] === 'anemia')
+            @if ($hasil === 'positif')
                 <div class="result-banner positive">
                     <div class="result-icon" aria-hidden="true">⚠️</div>
 
