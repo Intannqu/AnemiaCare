@@ -19,7 +19,7 @@ class EvaluateAnemiaModel extends Command
      *
      * @var string
      */
-    protected $description = 'Tampilkan confusion matrix, akurasi, presisi, dan recall pada pembagian 90:10 sampai 50:50';
+    protected $description = 'Tampilkan confusion matrix, akurasi, presisi, dan recall pada pembagian 95:5 sampai 50:50';
 
     /**
      * Execute the console command.

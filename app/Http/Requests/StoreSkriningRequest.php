@@ -25,6 +25,8 @@ class StoreSkriningRequest extends FormRequest
             'nama' => ['required', 'string', 'max:100'],
             'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan'],
             'tanggal_lahir' => ['required', 'date', 'before_or_equal:today', 'after:1900-01-01'],
+            'tambahan' => ['nullable', 'array'],
+            'tambahan.*' => ['in:Ya,Tidak'],
         ];
 
         foreach (array_keys(Screening::LABEL_GEJALA) as $symptom) {

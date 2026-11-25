@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSkriningRequest;
+use App\Models\Gejala;
 use App\Models\Screening;
 use App\Services\AnemiaClassifier;
 use Illuminate\Http\RedirectResponse;
@@ -14,7 +15,14 @@ class SkriningController extends Controller
 {
     public function create(): View
     {
-        return view('skrining');
+        $gejalaTambahan = $this->gejalaTambahan();
+
+        return view('skrining', [
+            'gejalaTambahan' => $gejalaTambahan,
+            'namaTambahan' => $gejalaTambahan
+                ->map(fn (Gejala $g): string => 'tambahan['.$g->kode.']')
+                ->values(),
+        ]);
     }
 
     /**
@@ -36,6 +44,13 @@ class SkriningController extends Controller
         $features = $classifier->featuresFromInput($input, $birthDate);
         $result = $classifier->classify($features, $model);
 
+        // Gejala tambahan dari admin: hanya dicatat, tidak ikut perhitungan model.
+        $tambahan = $this->gejalaTambahan()
+            ->filter(fn (Gejala $g): bool => ($input['tambahan'][$g->kode] ?? 'Tidak') === 'Ya')
+            ->pluck('nama')
+            ->values()
+            ->all();
+
         $screening = Screening::query()->create([
             'user_id' => $request->user()?->id,
             'naive_bayes_model_id' => $model->id,
@@ -43,7 +58,7 @@ class SkriningController extends Controller
             'jenis_kelamin' => $input['jenis_kelamin'],
             'tanggal_lahir' => $birthDate,
             'usia' => $classifier->ageInYears($birthDate),
-            'fitur' => $features,
+            'fitur' => $features + ['tambahan' => $tambahan],
             ...$result,
         ]);
 
@@ -53,5 +68,15 @@ class SkriningController extends Controller
     public function show(Screening $screening): View
     {
         return view('hasil-deteksi', ['screening' => $screening]);
+    }
+
+    private function gejalaTambahan()
+    {
+        return Gejala::query()
+            ->where('inti', false)
+            ->where('aktif', true)
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get();
     }
 }

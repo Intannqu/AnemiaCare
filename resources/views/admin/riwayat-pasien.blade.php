@@ -8,18 +8,15 @@
 <style>
 :root {
     --primary: #b42332;
-    --primary-dark: #921b28;
-    --sidebar-pink: #edb4b5;
-    --active-pink: #f8dddd;
-    --page-bg: #ffffff;
-    --surface: #ffffff;
-    --table-bg: #fff7f7;
-    --table-head: #f5dfda;
-    --text: #282326;
+    --primary-dark: #901c28;
+    --primary-light: #fff0f1;
+    --background: #faf8f8;
+    --text: #292326;
     --muted: #81767a;
-    --border: #e5d7d9;
-    --green: #26964d;
-    --red-light: #fff0f1;
+    --border: #eee3e4;
+    --white: #ffffff;
+    --green: #1f7a4d;
+    --shadow: 0 5px 20px rgba(70, 25, 30, .045);
 }
 
 * {
@@ -31,7 +28,7 @@
 body {
     font-family: "Segoe UI", Arial, sans-serif;
     color: var(--text);
-    background: var(--page-bg);
+    background: var(--background);
     line-height: 1.5;
 }
 
@@ -48,164 +45,28 @@ a {
     text-decoration: none;
 }
 
-/* =========================
-   SIDEBAR PINK
-========================= */
-
-.sidebar {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 330px;
-    padding: 28px 30px 22px;
-    display: flex;
-    flex-direction: column;
-    background: #edb4b5 !important;
-    border-radius: 0 !important;
-    z-index: 20;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 91px;
-}
-
-.brand-symbol {
-    width: 68px;
-    height: 68px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 38px;
-    background: var(--primary);
-    border-radius: 50%;
-}
-
-.brand-name {
-    color: #a71928;
-    font-size: 29px;
-    font-weight: 800;
-    letter-spacing: -1.2px;
-    line-height: 1.1;
-}
-
-.brand-tagline {
-    margin-top: 5px;
-    color: #7b252e;
-    font-size: 9px;
-    white-space: nowrap;
-}
-
-.menu-heading {
-    margin: 0 10px 18px;
-    color: #98575c;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-}
-
-.sidebar-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.sidebar-menu a {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    min-height: 49px;
-    padding: 10px 15px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    color: #292225;
-    font-size: 16px;
-    transition: background .2s, border-color .2s;
-}
-
-.sidebar-menu a:hover {
-    background: #f4cccc;
-}
-
-.sidebar-menu a.active {
-    background: #f8dddd;
-    border: 1px solid #b42332;
-    color: #921b28;
-    font-weight: 650;
-    box-shadow: none;
-}
-
-.menu-icon {
-    width: 21px;
-    text-align: center;
-    font-size: 19px;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-}
-
-.profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 17px 0;
-    border-top: 1px solid #d99b9e;
-}
-
-.profile-avatar {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #512b30;
-    border-radius: 50%;
-    color: #512b30;
-    font-size: 25px;
-}
-
-.profile-name {
-    font-size: 15px;
-    font-weight: 650;
-}
-
-.profile-role {
-    color: #70464a;
-    font-size: 12px;
-}
-
-.logout {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 3px;
-    font-size: 15px;
-}
-
-.logout:hover {
-    color: var(--primary-dark);
+button, a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* =========================
-   KONTEN UTAMA
+   LAYOUT & KONTEN UTAMA
 ========================= */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
 
 .main {
-    min-height: 100vh;
-    margin-left: 330px;
-    padding: 38px 38px 30px;
-    background: #fff;
+    flex: 1;
+    min-width: 0;
+    padding: 30px clamp(18px, 3vw, 42px) 40px;
 }
 
 .topbar {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 20px;
     margin-bottom: 27px;
@@ -213,46 +74,51 @@ a {
 
 .title-group {
     display: flex;
-    align-items: flex-start;
-    gap: 13px;
+    align-items: center;
+    gap: 12px;
 }
 
 .back-button {
-    width: 35px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    color: #111;
-    font-size: 29px;
-    line-height: 1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 22px;
+    transition: .2s;
+}
+
+.back-button:hover {
+    background: var(--primary-light);
 }
 
 .page-title {
-    font-size: 37px;
-    font-weight: 750;
-    letter-spacing: -1px;
-    line-height: 1.2;
+    font-size: clamp(23px, 2.5vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -.7px;
 }
 
 .page-subtitle {
-    margin-top: 7px;
-    color: #383034;
-    font-size: 17px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .user-button {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #242024;
-    border-radius: 50%;
-    color: #242024;
-    font-size: 27px;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
+    border-radius: 50%;
+    background: #f6e0e2;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 16px;
 }
 
 /* =========================
@@ -262,31 +128,31 @@ a {
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
-    margin-bottom: 23px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .summary-card {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 17px;
-    background: #fffafa;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
 }
 
 .summary-icon {
     width: 43px;
     height: 43px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    border-radius: 11px;
-    background: #f9e5e5;
+    border-radius: 12px;
+    background: var(--primary-light);
     color: var(--primary);
-    font-size: 21px;
+    font-size: 20px;
 }
 
 .summary-label {
@@ -296,16 +162,16 @@ a {
 
 .summary-value {
     margin-top: 2px;
-    font-size: 25px;
-    font-weight: 750;
-    line-height: 1.3;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .summary-card small {
     display: block;
-    margin-top: 3px;
+    margin-top: 2px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
 }
 
 /* =========================
@@ -314,22 +180,23 @@ a {
 
 .panel {
     overflow: hidden;
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 17px;
-    box-shadow: 0 5px 20px #4a1b1e08;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
 }
 
 .panel-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    padding: 22px 24px;
+    gap: 16px;
+    padding: 22px 23px;
+    border-bottom: 1px solid var(--border);
 }
 
 .panel-heading h2 {
-    font-size: 19px;
+    font-size: 17px;
 }
 
 .panel-heading p {
@@ -341,65 +208,92 @@ a {
 .filters {
     display: flex;
     align-items: center;
-    gap: 11px;
+    justify-content: flex-end;
+    gap: 10px;
 }
 
 .search-box {
-    width: 250px;
+    position: relative;
+    width: 220px;
 }
 
-.search-box input,
+.search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #93878a;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px 10px 37px;
+    outline: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    font-size: 12px;
+    transition: .2s;
+}
+
+.date-filter {
+    width: 175px;
+}
+
 .date-filter input {
     width: 100%;
-    height: 42px;
-    padding: 10px 13px;
+    min-height: 42px;
+    padding: 10px 12px;
     outline: none;
-    border: 1px solid #bcb4b6;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: #fff;
-    font-size: 13px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 12px;
+    transition: .2s;
 }
 
 .search-box input:focus,
 .date-filter input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px #b4233214;
-}
-
-.date-filter {
-    width: 185px;
+    box-shadow: 0 0 0 3px #b4233210;
 }
 
 .btn {
-    min-height: 39px;
+    min-height: 42px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 9px 13px;
+    gap: 8px;
+    padding: 10px 15px;
     border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 10px;
     font-size: 12px;
-    font-weight: 650;
+    font-weight: 600;
+    transition: .2s;
+    white-space: nowrap;
 }
 
 .btn-primary {
     background: var(--primary);
-    color: white;
+    color: var(--white);
 }
 
 .btn-primary:hover {
     background: var(--primary-dark);
+    box-shadow: 0 4px 12px #b4233225;
 }
 
 .btn-outline {
     border-color: var(--border);
-    background: white;
-    color: var(--text);
+    background: var(--white);
+    color: #63575a;
 }
 
 .btn-outline:hover {
-    background: #fff4f4;
+    background: var(--primary-light);
 }
 
 .table-wrap {
@@ -414,22 +308,28 @@ table {
 }
 
 thead {
-    background: var(--table-head);
+    background: #fff2f2;
 }
 
 th {
-    padding: 15px 13px;
-    color: #292326;
-    font-size: 13px;
+    padding: 15px 17px;
+    color: #635357;
+    font-size: 11px;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .35px;
     white-space: nowrap;
 }
 
 td {
-    padding: 15px 13px;
-    border-bottom: 1px solid #eee4e5;
-    font-size: 13px;
+    padding: 17px;
+    border-bottom: 1px solid #f2ebec;
+    font-size: 12px;
     vertical-align: middle;
+}
+
+tbody tr {
+    transition: background .2s;
 }
 
 tbody tr:hover {
@@ -437,24 +337,18 @@ tbody tr:hover {
 }
 
 tbody tr:last-child td {
-    border-bottom: 0;
+    border-bottom: none;
 }
 
-.check-cell {
-    width: 42px;
-    text-align: center;
-}
-
-.row-check,
-#selectAll {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--primary);
-    cursor: pointer;
+.row-number {
+    color: #998b8e;
+    font-weight: 600;
 }
 
 .patient-name {
+    font-size: 13px;
     font-weight: 650;
+    color: #34282b;
     white-space: nowrap;
 }
 
@@ -464,12 +358,12 @@ tbody tr:last-child td {
 
 .date-cell {
     white-space: nowrap;
-    color: #554b4e;
+    color: #6e6265;
 }
 
 .symptom-text {
-    max-width: 150px;
-    color: #75696c;
+    max-width: 180px;
+    color: var(--muted);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -479,10 +373,10 @@ tbody tr:last-child td {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 10px;
-    border-radius: 20px;
+    padding: 4px 10px;
+    border-radius: 999px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 650;
     white-space: nowrap;
 }
 
@@ -495,84 +389,97 @@ tbody tr:last-child td {
 }
 
 .result.anemia {
-    background: #fff0f1;
-    color: #c52e3c;
+    background: #f9e8e9;
+    color: #b42332;
 }
 
 .result.non-anemia {
-    background: #eaf8ef;
-    color: #218447;
+    background: #e9f8ef;
+    color: #1f7a4d;
 }
 
 .action-buttons {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .action-btn {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 33px;
+    height: 33px;
+    display: grid;
+    place-items: center;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 9px;
     background: transparent;
     font-size: 17px;
+    transition: .2s;
 }
 
 .action-btn.detail {
-    color: #2878b7;
+    color: #347fc4;
 }
 
 .action-btn.detail:hover {
     background: #edf6ff;
+    border-color: #d5e9fb;
 }
 
 .action-btn.delete {
-    color: #c72e3e;
+    color: #d63848;
 }
 
 .action-btn.delete:hover {
     background: #fff0f1;
+    border-color: #f5d6d9;
+}
+
+.action-btn .icon-delete {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: block;
 }
 
 .table-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 17px 23px;
+    padding: 16px 22px;
     border-top: 1px solid var(--border);
-    background: #fffafa;
+    background: #fffdfd;
 }
 
 .table-info {
-    color: #716569;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .pagination {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
 }
 
 .page-btn {
-    min-width: 31px;
-    height: 31px;
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
     padding: 0 8px;
     border: 1px solid var(--border);
-    border-radius: 7px;
-    background: white;
-    font-size: 12px;
+    border-radius: 8px;
+    background: var(--white);
+    color: #75696c;
+    font-size: 11px;
 }
 
 .page-btn.active {
     border-color: var(--primary);
     background: var(--primary);
-    color: white;
+    color: var(--white);
 }
 
 .page-btn:disabled {
@@ -587,24 +494,9 @@ tbody tr:last-child td {
     font-size: 13px;
 }
 
-.bulk-bar {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 22px;
-    background: #fff0f1;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-}
-
-.bulk-bar.show {
-    display: flex;
-}
-
 .footer-note {
-    margin-top: 20px;
-    color: #a19699;
+    margin-top: 22px;
+    color: #a19799;
     text-align: center;
     font-size: 11px;
 }
@@ -616,13 +508,13 @@ tbody tr:last-child td {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 100;
+    z-index: 9999;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
-    background: #25161980;
-    backdrop-filter: blur(3px);
+    padding: 20px;
+    background: rgba(31, 20, 22, 0.55);
+    backdrop-filter: blur(4px);
 }
 
 .modal-overlay.show {
@@ -631,12 +523,13 @@ tbody tr:last-child td {
 
 .modal {
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
     max-height: 90vh;
     overflow-y: auto;
-    border-radius: 16px;
-    background: white;
-    box-shadow: 0 20px 65px #20070a30;
+    border: 1px solid #f0e4e5;
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 24px 70px rgba(40, 10, 15, 0.20);
 }
 
 .modal-header {
@@ -644,37 +537,49 @@ tbody tr:last-child td {
     align-items: flex-start;
     justify-content: space-between;
     gap: 15px;
-    padding: 22px 24px;
-    border-bottom: 1px solid var(--border);
+    padding: 24px 26px 20px;
+    border-bottom: 1px solid #f1e8e9;
 }
 
 .modal-header h2 {
-    font-size: 20px;
+    margin: 1px 0 5px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
 }
 
 .modal-header p {
-    margin-top: 4px;
     color: var(--muted);
     font-size: 12px;
+    line-height: 1.6;
 }
 
 .close-btn {
-    width: 33px;
-    height: 33px;
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
     border: 0;
-    border-radius: 8px;
-    background: #f8eeee;
-    color: #625457;
+    border-radius: 9px;
+    background: #f8f5f5;
+    color: #76686b;
     font-size: 23px;
+    transition: .2s;
+}
+
+.close-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .modal-body {
-    padding: 23px 24px;
+    padding: 24px 26px;
 }
 
 .detail-item {
     padding: 12px 0;
-    border-bottom: 1px solid #f0e7e8;
+    border-bottom: 1px solid #f1e8e9;
 }
 
 .detail-item:last-child {
@@ -690,41 +595,19 @@ tbody tr:last-child td {
 .detail-value {
     font-size: 14px;
     font-weight: 600;
+    color: var(--text);
 }
 
 .modal-footer {
     display: flex;
     justify-content: flex-end;
-    gap: 9px;
-    padding: 16px 24px 22px;
-    border-top: 1px solid var(--border);
+    gap: 10px;
+    padding: 18px 26px 24px;
+    border-top: 1px solid #f1e8e9;
+    background: #fffdfd;
 }
 
-@media (max-width: 1250px) {
-    .sidebar {
-        width: 260px;
-        padding: 25px 20px;
-    }
-
-    .brand {
-        margin-bottom: 65px;
-    }
-
-    .brand-symbol {
-        width: 51px;
-        height: 51px;
-        font-size: 29px;
-    }
-
-    .brand-name {
-        font-size: 23px;
-    }
-
-    .main {
-        margin-left: 260px;
-        padding: 30px 25px;
-    }
-
+@media (max-width: 1050px) {
     .panel-heading {
         align-items: flex-start;
         flex-direction: column;
@@ -732,75 +615,52 @@ tbody tr:last-child td {
 
     .filters {
         width: 100%;
+        justify-content: flex-start;
     }
 
     .search-box {
         flex: 1;
+        max-width: 300px;
     }
 
     table {
-        min-width: 800px;
+        min-width: 780px;
     }
 }
 
 @media (max-width: 760px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        padding: 17px;
-    }
-
-    .brand {
-        margin-bottom: 20px;
-    }
-
-    .menu-heading,
-    .sidebar-bottom {
-        display: none;
-    }
-
-    .sidebar-menu {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 5px;
-    }
-
-    .sidebar-menu a {
-        min-height: 42px;
-        padding: 8px;
-        font-size: 12px;
+    .app {
+        display: block;
     }
 
     .main {
-        margin-left: 0;
-        padding: 23px 14px;
+        padding: 22px 14px 30px;
+    }
+
+    .topbar {
+        margin-bottom: 20px;
     }
 
     .page-title {
-        font-size: 25px;
+        font-size: 23px;
     }
 
     .page-subtitle {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .user-button {
-        width: 39px;
-        height: 39px;
-        font-size: 21px;
+        width: 37px;
+        height: 37px;
     }
 
     .summary-grid {
         grid-template-columns: 1fr;
-        gap: 9px;
+        gap: 10px;
     }
 
     .summary-card {
-        padding: 12px;
-    }
-
-    .summary-value {
-        font-size: 21px;
+        padding: 14px 16px;
     }
 
     .panel-heading {
@@ -815,21 +675,27 @@ tbody tr:last-child td {
     .search-box,
     .date-filter {
         width: 100%;
+        max-width: none;
+    }
+
+    th, td {
+        padding: 13px;
     }
 
     .table-footer {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 14px 17px;
+        padding: 14px;
     }
 
-    .modal-header,
+    .modal-header {
+        padding: 19px 18px;
+    }
+
     .modal-body {
-        padding: 18px;
+        padding: 20px 18px;
     }
 
     .modal-footer {
-        padding: 15px 18px 18px;
+        padding: 16px 18px 19px;
     }
 }
 </style>
@@ -855,7 +721,9 @@ tbody tr:last-child td {
                 </p>
             </div>
 
-            <div class="user-button" title="Profil admin">♙</div>
+            <div class="user-button" title="{{ Auth::user()->name ?? 'Administrator' }}">
+                {{ mb_strtoupper(mb_substr(Auth::user()->name ?? 'A', 0, 1)) }}
+            </div>
         </header>
 
         <!-- RINGKASAN -->
@@ -897,14 +765,15 @@ tbody tr:last-child td {
                 </div>
 
                 <div class="filters">
-                    <div class="search-box">
+                    <label class="search-box">
+                        <span class="search-icon">⌕</span>
                         <input
                             type="search"
                             id="searchName"
                             placeholder="Cari nama pasien..."
                             aria-label="Cari nama pasien"
                         >
-                    </div>
+                    </label>
 
                     <div class="date-filter">
                         <input
@@ -921,20 +790,10 @@ tbody tr:last-child td {
                 </div>
             </div>
 
-            <div class="bulk-bar" id="bulkBar">
-                <span id="selectedCount">0 data dipilih</span>
-                <button type="button" class="btn btn-primary" id="deleteSelected">
-                    Hapus yang Dipilih
-                </button>
-            </div>
-
             <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
-                            <th class="check-cell">
-                                <input type="checkbox" id="selectAll" aria-label="Pilih semua data">
-                            </th>
                             <th>No.</th>
                             <th>Nama</th>
                             <th>Jenis Kelamin</th>
@@ -952,9 +811,6 @@ tbody tr:last-child td {
                                 $gejalaText = implode(', ', $item->gejalaDialami()) ?: 'Tidak ada gejala dicatat';
                             @endphp
                             <tr data-date="{{ $item->created_at->format('Y-m-d') }}" data-id="{{ $item->id }}">
-                                <td class="check-cell">
-                                    <input type="checkbox" class="row-check" aria-label="Pilih {{ $item->nama }}">
-                                </td>
                                 <td class="row-number">{{ $loop->iteration }}.</td>
                                 <td class="patient-name">{{ $item->nama }}</td>
                                 <td class="gender">{{ $item->jenis_kelamin }}</td>
@@ -971,7 +827,9 @@ tbody tr:last-child td {
                                 <td>
                                     <div class="action-buttons">
                                         <button type="button" class="action-btn detail" onclick="showDetails(this)" title="Lihat detail" aria-label="Lihat detail {{ $item->nama }}">⌕</button>
-                                        <button type="button" class="action-btn delete" onclick="deletePatient(this)" title="Hapus data" aria-label="Hapus {{ $item->nama }}">×</button>
+                                        <button type="button" class="action-btn delete" onclick="deletePatient(this)" title="Hapus data" aria-label="Hapus {{ $item->nama }}">
+                                            <img src="{{ asset('images/delete.png') }}" alt="Hapus" class="icon-delete">
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -1026,7 +884,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const table = document.getElementById('patientTable');
     const searchInput = document.getElementById('searchName');
     const dateInput = document.getElementById('filterDate');
-    const selectAll = document.getElementById('selectAll');
 
     function hapusDiServer(url, method, body) {
         return fetch(url, {
@@ -1066,24 +923,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    function updateSelection() {
-        const rows = getRows();
-        const checked = rows.filter(function (row) {
-            return row.querySelector('.row-check').checked;
-        });
-
-        document.getElementById('selectedCount').textContent =
-            checked.length + ' data dipilih';
-
-        document.getElementById('bulkBar').classList.toggle(
-            'show',
-            checked.length > 0
-        );
-
-        selectAll.checked = rows.length > 0 && checked.length === rows.length;
-        selectAll.indeterminate = checked.length > 0 && checked.length < rows.length;
-    }
-
     function filterTable() {
         const keyword = searchInput.value.toLowerCase().trim();
         const selectedDate = dateInput.value;
@@ -1106,9 +945,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         document.getElementById('tableInfo').textContent =
             'Menampilkan ' + visible + ' dari ' + rows.length + ' data';
-
-        selectAll.checked = false;
-        selectAll.indeterminate = false;
     }
 
     searchInput.addEventListener('input', filterTable);
@@ -1118,46 +954,6 @@ document.addEventListener('DOMContentLoaded', function () {
         searchInput.value = '';
         dateInput.value = '';
         filterTable();
-    });
-
-    selectAll.addEventListener('change', function () {
-        getRows().forEach(function (row) {
-            if (row.style.display !== 'none') {
-                row.querySelector('.row-check').checked = selectAll.checked;
-            }
-        });
-
-        updateSelection();
-    });
-
-    table.addEventListener('change', function (event) {
-        if (event.target.classList.contains('row-check')) {
-            updateSelection();
-        }
-    });
-
-    document.getElementById('deleteSelected').addEventListener('click', function () {
-        const selectedRows = getRows().filter(function (row) {
-            return row.querySelector('.row-check').checked;
-        });
-
-        if (!selectedRows.length) return;
-
-        if (confirm('Hapus ' + selectedRows.length + ' data pasien yang dipilih? Data akan dihapus permanen.')) {
-            hapusDiServer(
-                '{{ route('admin.riwayat.destroy-many') }}',
-                'POST',
-                { ids: selectedRows.map(function (row) { return row.dataset.id; }) }
-            ).then(function () {
-                selectedRows.forEach(function (row) {
-                    row.remove();
-                });
-                updateNumbers();
-                updateSummary();
-                filterTable();
-                updateSelection();
-            });
-        }
     });
 
     window.deletePatient = function (button) {
@@ -1174,7 +970,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 updateNumbers();
                 updateSummary();
                 filterTable();
-                updateSelection();
             });
         }
     };
@@ -1186,7 +981,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const name = row.querySelector('.patient-name').textContent.trim();
         const gender = row.querySelector('.gender').textContent.trim();
         const date = row.querySelector('.date-cell').textContent.trim();
-        const age = cells[5].textContent.trim();
+        const age = cells[4].textContent.trim();
         const symptoms = row.querySelector('.symptom-text').textContent.trim();
         const result = row.querySelector('.result').textContent.trim();
 
@@ -1239,7 +1034,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     updateNumbers();
     updateSummary();
-    updateSelection();
     filterTable();
 });
 </script>

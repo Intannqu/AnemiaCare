@@ -8,19 +8,26 @@
 <style>
 :root {
     --primary: #b42332;
-    --primary-dark: #921b28;
-    --pink: #edb4b5;
-    --pink-light: #fff4f4;
-    --bg: #ffffff;
-    --text: #30272a;
+    --primary-dark: #901c28;
+    --primary-light: #fff0f1;
+    --background: #faf8f8;
+    --text: #292326;
     --muted: #81767a;
-    --border: #eadcde;
-    --green: #18864b;
+    --border: #eee3e4;
+    --white: #ffffff;
+    --green: #1f7a4d;
+    --shadow: 0 5px 20px rgba(70, 25, 30, .045);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #ffffff;
+    background: var(--background);
     color: var(--text);
     line-height: 1.5;
 }
@@ -38,151 +45,27 @@ a {
     text-decoration: none;
 }
 
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
 .app {
+    display: flex;
     min-height: 100vh;
-}
-
-/* SIDEBAR */
-.sidebar {
-    width: 250px;
-    position: fixed;
-    inset: 0 auto 0 0;
-    padding: 25px 18px;
-    background: #edb4b5;
-    display: flex;
-    flex-direction: column;
-    z-index: 10;
-    border-radius: 0;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 5px 3px 45px;
-}
-
-.brand-icon {
-    width: 43px;
-    height: 43px;
-    background: var(--primary);
-    color: white;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-}
-
-.brand-name {
-    color: var(--primary);
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -.7px;
-}
-
-.brand small {
-    display: block;
-    font-size: 9px;
-    color: #76222b;
-    margin-top: -2px;
-}
-
-.menu-title {
-    color: #87454a;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin: 0 10px 10px;
-    text-transform: uppercase;
-}
-
-.menu {
-    display: grid;
-    gap: 7px;
-}
-
-.menu a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 14px;
-    transition: .2s;
-}
-
-.menu a:hover {
-    background: #f6d1d1;
-}
-
-.menu a.active:hover {
-    background: #f8dddd;
-}
-
-.menu a.active {
-    background: #f8dddd;
-    border: 1px solid #b42332;
-    color: #921b28;
-    font-weight: 650;
-    box-shadow: none;
-}
-
-.menu-icon {
-    width: 22px;
-    text-align: center;
-    font-size: 18px;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-}
-
-.profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 15px 5px;
-    border-top: 1px solid #d99b9e;
-}
-
-.avatar {
-    width: 40px;
-    height: 40px;
-    border: 2px solid #5a272c;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-}
-
-.profile strong {
-    display: block;
-    font-size: 13px;
-}
-
-.profile small {
-    color: #654044;
-    font-size: 11px;
-}
-
-.logout {
-    display: block;
-    padding: 10px 7px;
-    font-size: 13px;
 }
 
 /* MAIN CONTENT */
 .main {
-    margin-left: 250px;
-    padding: 30px clamp(20px, 3vw, 42px);
+    flex: 1;
+    min-width: 0;
+    padding: 30px clamp(18px, 3vw, 42px) 40px;
 }
 
 .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 20px;
     margin-bottom: 27px;
 }
 
@@ -193,37 +76,46 @@ a {
 }
 
 .back {
-    width: 38px;
-    height: 38px;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
     display: grid;
     place-items: center;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: white;
+    background: var(--white);
     color: var(--primary);
     font-size: 22px;
+    transition: .2s;
+}
+
+.back:hover {
+    background: var(--primary-light);
 }
 
 h1 {
-    font-size: clamp(25px, 2.5vw, 32px);
-    line-height: 1.2;
+    font-size: clamp(23px, 2.5vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -.7px;
 }
 
 .subtitle {
-    margin-top: 7px;
-    font-size: 14px;
+    margin-top: 6px;
+    font-size: 13px;
     color: var(--muted);
 }
 
 .user-button {
     width: 43px;
     height: 43px;
-    border: 1px solid var(--border);
+    flex-shrink: 0;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: white;
-    font-size: 22px;
+    background: #f6e0e2;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 16px;
 }
 
 /* INTRO */
@@ -231,9 +123,9 @@ h1 {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 17px;
-    margin-bottom: 20px;
-    border: 1px solid #f0d7d9;
+    padding: 19px 21px;
+    margin-bottom: 24px;
+    border: 1px solid #f3dfe1;
     border-radius: 14px;
     background: linear-gradient(110deg, #fff0f1, #fffafa);
 }
@@ -244,10 +136,10 @@ h1 {
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: white;
+    background: var(--white);
     color: var(--primary);
     border-radius: 12px;
-    font-size: 22px;
+    font-size: 21px;
 }
 
 .intro h2 {
@@ -264,58 +156,62 @@ h1 {
 .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 22px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .stat-card {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 17px;
-    background: white;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    box-shadow: 0 4px 15px #3d11100a;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
 }
 
 .stat-icon {
-    width: 42px;
-    height: 42px;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: #fff0f1;
+    background: var(--primary-light);
     color: var(--primary);
-    border-radius: 11px;
+    border-radius: 12px;
     font-size: 20px;
 }
 
 .stat-card small {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
+    margin-bottom: 2px;
 }
 
 .stat-card strong {
     display: block;
-    font-size: 23px;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--text);
 }
 
 /* TABLE */
 .panel {
-    background: white;
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 5px 20px #46191e08;
+    box-shadow: var(--shadow);
 }
 
 .panel-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    padding: 21px;
+    gap: 16px;
+    padding: 22px 23px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -332,28 +228,40 @@ h1 {
 .tools {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 10px;
 }
 
 .search {
     position: relative;
-    width: 230px;
+    width: 220px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #93878a;
+    pointer-events: none;
 }
 
 .search input {
     width: 100%;
-    height: 42px;
-    padding: 10px 12px;
+    min-height: 42px;
+    padding: 10px 12px 10px 37px;
     border: 1px solid var(--border);
     border-radius: 10px;
     outline: none;
+    background: var(--white);
     font-size: 12px;
+    transition: .2s;
 }
 
 .search input:focus,
 .form-control:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px #b4233214;
+    box-shadow: 0 0 0 3px #b4233210;
 }
 
 .btn {
@@ -361,27 +269,34 @@ h1 {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     padding: 10px 15px;
     border: 1px solid transparent;
     border-radius: 10px;
     font-size: 12px;
-    font-weight: 650;
+    font-weight: 600;
+    transition: .2s;
+    white-space: nowrap;
 }
 
 .btn-primary {
     background: var(--primary);
-    color: white;
+    color: var(--white);
 }
 
 .btn-primary:hover {
     background: var(--primary-dark);
+    box-shadow: 0 4px 12px #b4233225;
 }
 
 .btn-secondary {
-    background: white;
+    background: var(--white);
     border-color: var(--border);
-    color: var(--text);
+    color: #63575a;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-light);
 }
 
 .table-wrap {
@@ -396,36 +311,47 @@ table {
 }
 
 thead {
-    background: #f9e2df;
+    background: #fff2f2;
 }
 
 th {
-    padding: 14px 16px;
-    color: #57484b;
+    padding: 15px 17px;
+    color: #635357;
     font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: .35px;
     white-space: nowrap;
 }
 
 td {
-    padding: 15px 16px;
-    border-bottom: 1px solid #f1e8e9;
+    padding: 17px;
+    border-bottom: 1px solid #f2ebec;
     font-size: 12px;
     vertical-align: middle;
+}
+
+tbody tr {
+    transition: background .2s;
 }
 
 tbody tr:hover {
     background: #fffafa;
 }
 
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
 .no {
-    color: #9a898d;
-    font-weight: 650;
+    color: #998b8e;
+    font-weight: 600;
 }
 
 .symptom-name {
     font-size: 13px;
     font-weight: 650;
+    color: #34282b;
 }
 
 .description {
@@ -439,8 +365,8 @@ tbody tr:hover {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 9px;
-    border-radius: 20px;
+    padding: 4px 10px;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 650;
     white-space: nowrap;
@@ -456,17 +382,18 @@ tbody tr:hover {
 
 .status.active {
     color: var(--green);
-    background: #eaf8ef;
+    background: #e9f8ef;
 }
 
 .status.inactive {
-    color: #74686b;
+    color: #7b6f72;
     background: #f1eeee;
 }
 
 .actions {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: 7px;
 }
 
 .icon-btn {
@@ -475,9 +402,10 @@ tbody tr:hover {
     display: grid;
     place-items: center;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 9px;
     background: transparent;
     font-size: 17px;
+    transition: .2s;
 }
 
 .icon-btn.edit {
@@ -486,6 +414,15 @@ tbody tr:hover {
 
 .icon-btn.edit:hover {
     background: #edf6ff;
+    border-color: #d5e9fb;
+}
+
+.icon-btn .icon-edit,
+.icon-btn .icon-delete {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: block;
 }
 
 .icon-btn.delete {
@@ -494,14 +431,16 @@ tbody tr:hover {
 
 .icon-btn.delete:hover {
     background: #fff0f1;
+    border-color: #f5d6d9;
 }
 
 .table-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 15px 21px;
+    padding: 16px 22px;
     border-top: 1px solid var(--border);
     background: #fffdfd;
 }
@@ -512,7 +451,7 @@ tbody tr:hover {
 }
 
 .empty-state {
-    padding: 30px;
+    padding: 35px 15px;
     text-align: center;
     color: var(--muted);
     font-size: 13px;
@@ -529,13 +468,13 @@ tbody tr:hover {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 100;
+    z-index: 9999;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
-    background: #2415188c;
-    backdrop-filter: blur(3px);
+    padding: 20px;
+    background: rgba(31, 20, 22, 0.55);
+    backdrop-filter: blur(4px);
 }
 
 .modal-overlay.show {
@@ -544,56 +483,70 @@ tbody tr:hover {
 
 .modal {
     width: 100%;
-    max-width: 540px;
+    max-width: 560px;
     max-height: 90vh;
     overflow-y: auto;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 25px 70px #21070b33;
+    background: var(--white);
+    border: 1px solid #f0e4e5;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(40, 10, 15, 0.20);
 }
 
 .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 14px;
-    padding: 22px 24px;
-    border-bottom: 1px solid var(--border);
+    gap: 15px;
+    padding: 24px 26px 20px;
+    border-bottom: 1px solid #f1e8e9;
 }
 
 .modal-header h2 {
+    margin: 1px 0 5px;
+    color: var(--text);
     font-size: 19px;
+    font-weight: 700;
 }
 
 .modal-header p {
-    margin-top: 4px;
     color: var(--muted);
     font-size: 12px;
+    line-height: 1.6;
 }
 
 .close-btn {
-    width: 34px;
-    height: 34px;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
     border: 0;
     border-radius: 9px;
-    background: #f8f2f3;
-    color: #6d5c60;
-    font-size: 22px;
+    background: #f8f5f5;
+    color: #76686b;
+    font-size: 23px;
+    transition: .2s;
+}
+
+.close-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .modal-body {
-    padding: 23px 24px;
+    padding: 24px 26px;
 }
 
 .form-group {
-    margin-bottom: 19px;
+    margin-bottom: 21px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 7px;
-    font-size: 12px;
-    font-weight: 700;
+    margin-bottom: 8px;
+    color: #383034;
+    font-size: 13px;
+    font-weight: 650;
 }
 
 .required {
@@ -601,42 +554,47 @@ tbody tr:hover {
 }
 
 .form-control {
+    display: block;
     width: 100%;
-    padding: 12px 13px;
-    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border: 1px solid #e6dadd;
     border-radius: 10px;
     outline: none;
+    background: var(--white);
     font-size: 13px;
     color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
 }
 
 textarea.form-control {
-    min-height: 105px;
+    min-height: 115px;
     resize: vertical;
+    line-height: 1.7;
 }
 
 .hint {
-    margin-top: 6px;
+    margin-top: 7px;
     font-size: 11px;
-    color: var(--muted);
+    color: #8d8184;
 }
 
 .modal-footer {
     display: flex;
     justify-content: flex-end;
-    gap: 9px;
-    padding: 17px 24px 22px;
-    border-top: 1px solid var(--border);
+    gap: 10px;
+    padding: 18px 26px 24px;
+    border-top: 1px solid #f1e8e9;
     background: #fffdfd;
 }
 
 .form-error {
     display: none;
-    padding: 10px 12px;
-    margin-bottom: 14px;
+    padding: 11px 13px;
+    margin-bottom: 15px;
+    border: 1px solid #f4d0d4;
     border-radius: 9px;
-    background: #fff0f1;
-    color: #9b1f2c;
+    background: #fff3f4;
+    color: #a21f2d;
     font-size: 12px;
 }
 
@@ -645,71 +603,143 @@ textarea.form-control {
 }
 
 @media (max-width: 1050px) {
-    .sidebar { width: 220px; }
-    .main { margin-left: 220px; }
-    .panel-header { align-items: flex-start; flex-direction: column; }
-    .tools { width: 100%; justify-content: space-between; }
-    .search { flex: 1; }
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tools {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search {
+        width: 100%;
+        max-width: 300px;
+    }
 }
 
-@media (max-width: 720px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
+@media (max-width: 760px) {
+    .app {
+        display: block;
+    }
+
+    .main {
+        padding: 22px 14px 30px;
+    }
+
+    .topbar {
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .user-button {
+        width: 37px;
+        height: 37px;
+    }
+
+    .intro {
         padding: 15px;
     }
-    .brand { padding-bottom: 18px; }
-    .menu-title, .sidebar-bottom { display: none; }
-    .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .menu a { padding: 10px; font-size: 12px; }
-    .main { margin-left: 0; padding: 22px 14px; }
-    h1 { font-size: 23px; }
-    .stats { grid-template-columns: 1fr; gap: 9px; }
-    .stat-card { padding: 13px; }
-    .tools { align-items: stretch; flex-direction: column; }
-    .search { width: 100%; }
-    .btn-primary { width: 100%; }
-    table { min-width: 700px; }
-    .modal-header, .modal-body { padding: 19px; }
-    .modal-footer { padding: 16px 19px 19px; }
-    .modal-footer .btn { flex: 1; }
+
+    .intro p {
+        font-size: 11px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px 16px;
+    }
+
+    .panel-header {
+        padding: 17px;
+    }
+
+    .tools {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search {
+        max-width: none;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    table {
+        min-width: 690px;
+    }
+
+    th, td {
+        padding: 13px;
+    }
+
+    .table-footer {
+        padding: 14px;
+    }
+
+    .modal-header {
+        padding: 19px 18px;
+    }
+
+    .modal-body {
+        padding: 20px 18px;
+    }
+
+    .modal-footer {
+        padding: 16px 18px 19px;
+    }
+
+    .modal-footer .btn {
+        flex: 1;
+    }
 }
 
-/* PERBAIKAN WARNA SIDEBAR ANEMIACARE */
-html body .app .sidebar {
-    background-color: #edb4b5 !important;
-    background-image: none !important;
-    border-radius: 0 !important;
+/* NOTIFIKASI (TAMBAHAN) */
+.flash {
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border: 1px solid #cfe9db;
+    border-radius: 11px;
+    background: #effaf3;
+    color: #1f7a4d;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-/* Menu biasa */
-html body .app .sidebar .menu a {
-    background-color: transparent !important;
-    color: #30272a !important;
-    border: 1px solid transparent !important;
-    box-shadow: none !important;
+.flash.error {
+    border-color: #f1c4c8;
+    background: #fff0f1;
+    color: #9b1f2c;
 }
 
-/* Menu yang sedang dipilih */
-html body .app .sidebar .menu a.active {
-    background-color: #f8dddd !important;
-    color: #921b28 !important;
-    border: 1px solid #b42332 !important;
-    box-shadow: none !important;
+.badge-inti {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: #f1eeee;
+    color: #74686b;
+    font-size: 10px;
+    font-weight: 650;
 }
 
-/* Efek ketika kursor diarahkan ke menu */
-html body .app .sidebar .menu a:hover {
-    background-color: #f6d1d1 !important;
-}
-
-html body .app .sidebar .menu a.active:hover {
-    background-color: #f8dddd !important;
-}
-
-/* Latar area konten */
-html body .app .main {
-    background-color: #ffffff !important;
+.inline-form {
+    display: inline;
+    margin: 0;
 }
 </style>
 </head>
@@ -719,17 +749,32 @@ html body .app .main {
 
 @include('admin.partials.sidebar', ['active' => 'gejala'])
 
+@php
+    $total = $daftar->count();
+    $aktif = $daftar->where('aktif', true)->count();
+@endphp
+
 <main class="main">
     <header class="topbar">
         <div>
             <div class="heading">
-                <a href="{{ url('/admin/dashboard') }}" class="back" aria-label="Kembali">←</a>
+                <a href="{{ route('admin.dashboard') }}" class="back" aria-label="Kembali">←</a>
                 <h1>Data Gejala</h1>
             </div>
             <p class="subtitle">Kelola data gejala yang digunakan pada sistem.</p>
         </div>
-        <div class="user-button" title="Admin">♙</div>
+        <div class="user-button" title="{{ Auth::user()->name ?? 'Administrator' }}">
+            {{ mb_strtoupper(mb_substr(Auth::user()->name ?? 'A', 0, 1)) }}
+        </div>
     </header>
+
+    @if (session('status'))
+        <div class="flash" role="status">{{ session('status') }}</div>
+    @endif
+
+    @if ($errors->any() && ! old('_mode'))
+        <div class="flash error" role="alert">{{ $errors->first() }}</div>
+    @endif
 
     <section class="intro">
         <div class="intro-icon">☷</div>
@@ -742,15 +787,15 @@ html body .app .main {
     <section class="stats">
         <div class="stat-card">
             <div class="stat-icon">☷</div>
-            <div><small>Total gejala</small><strong id="totalCount">5</strong></div>
+            <div><small>Total gejala</small><strong>{{ $total }}</strong></div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">✓</div>
-            <div><small>Gejala aktif</small><strong id="activeCount">5</strong></div>
+            <div><small>Gejala aktif</small><strong>{{ $aktif }}</strong></div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">○</div>
-            <div><small>Gejala nonaktif</small><strong id="inactiveCount">0</strong></div>
+            <div><small>Gejala nonaktif</small><strong>{{ $total - $aktif }}</strong></div>
         </div>
     </section>
 
@@ -762,9 +807,13 @@ html body .app .main {
             </div>
             <div class="tools">
                 <label class="search">
+                    <span class="search-icon">⌕</span>
                     <input id="searchInput" type="search" placeholder="Cari nama gejala..." aria-label="Cari gejala">
                 </label>
-                <button type="button" class="btn btn-primary" onclick="openAddModal()">＋ Tambah Gejala</button>
+                <button type="button" class="btn btn-primary" onclick="openAddModal()">
+                    <span>＋</span>
+                    Tambah Gejala
+                </button>
             </div>
         </div>
 
@@ -780,103 +829,58 @@ html body .app .main {
                     </tr>
                 </thead>
                 <tbody id="symptomTable">
-                    <tr>
-                        <td class="no">1.</td>
-                        <td><div class="symptom-name">Usia</div></td>
-                        <td><div class="description">Usia saat ini.</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">2.</td>
-                        <td><div class="symptom-name">Jenis Kelamin</div></td>
-                        <td><div class="description">Perbedaan seks yang didapat sejak lahir yang dibedakan antara laki laki dan perempuan..</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">3.</td>
-                        <td><div class="symptom-name">Kelemahan &amp; Kelelahan</div></td>
-                        <td><div class="description">Tubuh terasa lemah, lesu, dan mudah lelah saat beraktivitas.</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">4.</td>
-                        <td><div class="symptom-name">Pusing</div></td>
-                        <td><div class="description">Kepala terasa pusing atau berkunang-kunang.</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">5.</td>
-                        <td><div class="symptom-name">Jantung Berdebar</div></td>
-                        <td><div class="description">Jantung terasa berdebar lebih cepat dari biasanya.</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">6.</td>
-                        <td><div class="symptom-name">Sesak Napas</div></td>
-                        <td><div class="description">Napas terasa pendek atau sulit saat beraktivitas.</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">7.</td>
-                        <td><div class="symptom-name">Hipotensi</div></td>
-                        <td><div class="description">Kondisi ketika tekanan darah rendah (sistolik, diastolik, ataupun keduanya) lebih rendah dari nilai normal). .</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">8.</td>
-                        <td><div class="symptom-name">Perubahan Warna Tinja</div></td>
-                        <td><div class="description">Kondisi dimana tinja berwarna hitam, lengket serta berbau menyengat, atau berwarna merah maroon hingga tampak bercampur darah.</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
-                    <tr>
-                        <td class="no">9.</td>
-                        <td><div class="symptom-name">Pucat</div></td>
-                        <td><div class="description">Kulit atau bagian dalam kelopak mata tampak lebih pucat.</div></td>
-                        <td><span class="status active">Aktif</span></td>
-                        <td><div class="actions">
-                            <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">✎</button>
-                            <button class="icon-btn delete" type="button" onclick="deleteSymptom(this)" title="Hapus">♜</button>
-                        </div></td>
-                    </tr>
+                    @foreach ($daftar as $item)
+                        <tr data-gejala="{{ json_encode([
+                            'id' => $item->id,
+                            'nama' => $item->nama,
+                            'deskripsi' => $item->deskripsi,
+                            'aktif' => $item->aktif,
+                            'inti' => $item->inti,
+                            'url' => route('admin.data-gejala.update', $item),
+                        ], JSON_UNESCAPED_UNICODE) }}">
+                            <td class="no">{{ $loop->iteration }}.</td>
+                            <td>
+                                <div class="symptom-name">
+                                    {{ $item->nama }}
+                                    @if ($item->inti)
+                                        <span class="badge-inti">Atribut model</span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td><div class="description">{{ $item->deskripsi }}</div></td>
+                            <td>
+                                <span class="status {{ $item->aktif ? 'active' : 'inactive' }}">{{ $item->aktif ? 'Aktif' : 'Nonaktif' }}</span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-btn edit" type="button" onclick="openEditModal(this)" title="Edit">
+                                        <img src="{{ asset('images/edit.png') }}" alt="Edit" class="icon-edit">
+                                    </button>
+
+                                    @unless ($item->inti)
+                                        <form method="POST"
+                                              action="{{ route('admin.data-gejala.destroy', $item) }}"
+                                              class="inline-form"
+                                              data-nama="{{ $item->nama }}"
+                                              onsubmit="return confirm('Apakah kamu yakin ingin menghapus gejala &quot;' + this.dataset.nama + '&quot;?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="icon-btn delete" type="submit" title="Hapus">
+                                                <img src="{{ asset('images/delete.png') }}" alt="Hapus" class="icon-delete">
+                                            </button>
+                                        </form>
+                                    @endunless
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
             <div class="empty-state" id="emptyState" hidden>Data gejala tidak ditemukan.</div>
         </div>
 
         <div class="table-footer">
-            <div class="table-info" id="tableInfo">Menampilkan 1–5 dari 5 data</div>
+            <div class="table-info" id="tableInfo">Menampilkan {{ $total ? '1–'.$total : '0' }} dari {{ $total }} data</div>
             <div>Halaman 1</div>
         </div>
     </section>
@@ -896,27 +900,33 @@ html body .app .main {
             <button type="button" class="close-btn" onclick="closeModal()" aria-label="Tutup">×</button>
         </div>
 
-        <form id="symptomForm">
+        <form id="symptomForm" method="POST" action="{{ route('admin.data-gejala.store') }}">
+            @csrf
+            <input type="hidden" name="_method" id="methodInput" value="POST" disabled>
+            <input type="hidden" name="_mode" id="modeInput" value="add">
+            <input type="hidden" name="_id" id="idInput" value="">
+
             <div class="modal-body">
                 <div class="form-error" id="formError"></div>
 
                 <div class="form-group">
                     <label for="symptomName">Nama gejala <span class="required">*</span></label>
-                    <input class="form-control" id="symptomName" type="text" maxlength="120" placeholder="Contoh: Pusing" required>
+                    <input class="form-control" id="symptomName" name="nama" type="text" maxlength="120" placeholder="Contoh: Pusing" required>
                     <p class="hint">Gunakan nama gejala yang singkat dan mudah dipahami.</p>
                 </div>
 
                 <div class="form-group">
                     <label for="symptomDescription">Deskripsi singkat <span class="required">*</span></label>
-                    <textarea class="form-control" id="symptomDescription" maxlength="1000" placeholder="Jelaskan gejala secara singkat..." required></textarea>
+                    <textarea class="form-control" id="symptomDescription" name="deskripsi" maxlength="1000" placeholder="Jelaskan gejala secara singkat..." required></textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="symptomStatus">Status <span class="required">*</span></label>
-                    <select class="form-control" id="symptomStatus">
-                        <option value="Aktif">Aktif</option>
-                        <option value="Nonaktif">Nonaktif</option>
+                    <select class="form-control" id="symptomStatus" name="aktif">
+                        <option value="1">Aktif</option>
+                        <option value="0">Nonaktif</option>
                     </select>
+                    <p class="hint" id="statusHint" hidden>Atribut model Naive Bayes selalu aktif dan tidak dapat dinonaktifkan.</p>
                 </div>
             </div>
 
@@ -930,36 +940,20 @@ html body .app .main {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const storeUrl = @json(route('admin.data-gejala.store'));
+
     const table = document.getElementById('symptomTable');
     const modal = document.getElementById('symptomModal');
     const form = document.getElementById('symptomForm');
+    const methodInput = document.getElementById('methodInput');
+    const modeInput = document.getElementById('modeInput');
+    const idInput = document.getElementById('idInput');
     const nameInput = document.getElementById('symptomName');
     const descriptionInput = document.getElementById('symptomDescription');
     const statusInput = document.getElementById('symptomStatus');
+    const statusHint = document.getElementById('statusHint');
     const errorBox = document.getElementById('formError');
     const searchInput = document.getElementById('searchInput');
-
-    let mode = 'add';
-    let currentRow = null;
-
-    function updateTable() {
-        const rows = Array.from(table.querySelectorAll('tr'));
-        let activeCount = 0;
-
-        rows.forEach(function (row, index) {
-            row.querySelector('.no').textContent = (index + 1) + '.';
-
-            if (row.querySelector('.status').textContent.trim() === 'Aktif') {
-                activeCount++;
-            }
-        });
-
-        document.getElementById('totalCount').textContent = rows.length;
-        document.getElementById('activeCount').textContent = activeCount;
-        document.getElementById('inactiveCount').textContent = rows.length - activeCount;
-
-        filterTable();
-    }
 
     function filterTable() {
         const keyword = searchInput.value.toLowerCase().trim();
@@ -992,9 +986,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     window.openAddModal = function () {
-        mode = 'add';
-        currentRow = null;
         form.reset();
+        form.action = storeUrl;
+        methodInput.disabled = true;
+        modeInput.value = 'add';
+        idInput.value = '';
+        statusInput.disabled = false;
+        statusHint.hidden = true;
 
         document.getElementById('modalTitle').textContent = 'Tambah Gejala';
         document.getElementById('modalSubtitle').textContent = 'Isi data gejala dengan lengkap dan jelas.';
@@ -1008,12 +1006,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!row) return;
 
-        currentRow = row;
-        mode = 'edit';
+        const data = JSON.parse(row.dataset.gejala);
 
-        nameInput.value = row.querySelector('.symptom-name').textContent.trim();
-        descriptionInput.value = row.querySelector('.description').textContent.trim();
-        statusInput.value = row.querySelector('.status').textContent.trim();
+        form.action = data.url;
+        methodInput.value = 'PUT';
+        methodInput.disabled = false;
+        modeInput.value = 'edit';
+        idInput.value = data.id;
+
+        nameInput.value = data.nama;
+        descriptionInput.value = data.deskripsi;
+        statusInput.value = data.aktif ? '1' : '0';
+
+        // Atribut inti model selalu aktif.
+        statusInput.disabled = data.inti;
+        statusHint.hidden = !data.inti;
 
         document.getElementById('modalTitle').textContent = 'Edit Data Gejala';
         document.getElementById('modalSubtitle').textContent = 'Perbarui informasi gejala yang dipilih.';
@@ -1026,114 +1033,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.classList.remove('show');
         document.body.style.overflow = '';
         errorBox.classList.remove('show');
-        currentRow = null;
     };
-
-    function createCell(tag, className, value) {
-        const cell = document.createElement(tag);
-        cell.className = className;
-        cell.textContent = value;
-        return cell;
-    }
-
-    function createActionButton(className, symbol, label, handler) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'icon-btn ' + className;
-        button.textContent = symbol;
-        button.title = label;
-        button.setAttribute('aria-label', label);
-        button.addEventListener('click', handler);
-        return button;
-    }
-
-    function createRow(name, description, status) {
-        const row = document.createElement('tr');
-
-        row.appendChild(createCell('td', 'no', ''));
-
-        const nameCell = document.createElement('td');
-        nameCell.appendChild(createCell('div', 'symptom-name', name));
-
-        const descriptionCell = document.createElement('td');
-        descriptionCell.appendChild(createCell('div', 'description', description));
-
-        const statusCell = document.createElement('td');
-        statusCell.appendChild(createCell(
-            'span',
-            'status ' + (status === 'Aktif' ? 'active' : 'inactive'),
-            status
-        ));
-
-        const actionCell = document.createElement('td');
-        const actions = document.createElement('div');
-        actions.className = 'actions';
-
-        actions.appendChild(createActionButton('edit', '✎', 'Edit gejala', function () {
-            window.openEditModal(this);
-        }));
-
-        actions.appendChild(createActionButton('delete', '♜', 'Hapus gejala', function () {
-            window.deleteSymptom(this);
-        }));
-
-        actionCell.appendChild(actions);
-        row.append(nameCell, descriptionCell, statusCell, actionCell);
-
-        return row;
-    }
-
-    window.deleteSymptom = function (button) {
-        const row = button.closest('tr');
-
-        if (!row) return;
-
-        const name = row.querySelector('.symptom-name').textContent.trim();
-
-        if (confirm('Apakah kamu yakin ingin menghapus gejala "' + name + '"?')) {
-            row.remove();
-            updateTable();
-        }
-    };
-
-    form.addEventListener('submit', function (event) {
-        event.preventDefault();
-
-        const name = nameInput.value.trim();
-        const description = descriptionInput.value.trim();
-        const status = statusInput.value;
-
-        if (!name || !description) {
-            errorBox.textContent = 'Nama gejala dan deskripsi wajib diisi.';
-            errorBox.classList.add('show');
-            return;
-        }
-
-        if (mode === 'edit') {
-            if (!currentRow || !currentRow.isConnected) {
-                errorBox.textContent = 'Data tidak ditemukan. Silakan pilih Edit kembali.';
-                errorBox.classList.add('show');
-                return;
-            }
-
-            currentRow.querySelector('.symptom-name').textContent = name;
-            currentRow.querySelector('.description').textContent = description;
-
-            const badge = currentRow.querySelector('.status');
-            badge.textContent = status;
-            badge.className = 'status ' + (status === 'Aktif' ? 'active' : 'inactive');
-        } else {
-            table.appendChild(createRow(name, description, status));
-        }
-
-        updateTable();
-        window.closeModal();
-        form.reset();
-
-        alert(mode === 'edit'
-            ? 'Data gejala berhasil diperbarui pada tampilan.'
-            : 'Data gejala berhasil ditambahkan pada tampilan.');
-    });
 
     searchInput.addEventListener('input', filterTable);
 
@@ -1147,7 +1047,24 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    updateTable();
+    @if ($errors->any() && old('_mode'))
+        // Validasi gagal: tampilkan kembali modal beserta isian sebelumnya.
+        @if (old('_mode') === 'edit' && old('_id'))
+            form.action = @json(route('admin.data-gejala.update', (int) old('_id')));
+            methodInput.value = 'PUT';
+            methodInput.disabled = false;
+            modeInput.value = 'edit';
+            idInput.value = @json((int) old('_id'));
+            document.getElementById('modalTitle').textContent = 'Edit Data Gejala';
+            document.getElementById('saveButton').textContent = 'Simpan Perubahan';
+        @endif
+        nameInput.value = @json(old('nama', ''));
+        descriptionInput.value = @json(old('deskripsi', ''));
+        errorBox.textContent = @json($errors->first());
+        errorBox.classList.add('show');
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    @endif
 });
 </script>
 </body>

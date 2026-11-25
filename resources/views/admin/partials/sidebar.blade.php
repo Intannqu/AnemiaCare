@@ -69,36 +69,13 @@
         padding: 3px 10px 30px;
     }
 
-    .ac-sidebar__brand-row {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        color: var(--ac-primary);
-    }
-
-    .ac-sidebar__mark {
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-        width: 39px;
-        height: 39px;
-        border-radius: 13px;
-        background: var(--ac-primary);
-        color: #ffffff;
-        font-size: 25px;
-    }
-
-    .ac-sidebar__name {
-        font-size: 23px;
-        font-weight: 700;
-        letter-spacing: -.8px;
-    }
-
-    .ac-sidebar__caption {
+    .ac-sidebar__logo {
         display: block;
-        margin: 4px 0 0 48px;
-        color: #9e525a;
-        font-size: 10px;
+        max-width: 185px;
+        max-height: 44px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
     }
 
     .ac-sidebar__label {
@@ -256,11 +233,7 @@
 
 <aside class="ac-sidebar" aria-label="Navigasi admin">
     <a class="ac-sidebar__brand" href="{{ route('admin.dashboard') }}">
-        <span class="ac-sidebar__brand-row">
-            <span class="ac-sidebar__mark" aria-hidden="true">♥</span>
-            <strong class="ac-sidebar__name">AnemiaCare</strong>
-        </span>
-        <small class="ac-sidebar__caption">Kenali Gejalanya, Jaga Kesehatanmu</small>
+        <img src="{{ asset('images/logo-anemiacare.png') }}" alt="AnemiaCare" class="ac-sidebar__logo">
     </a>
 
     <div class="ac-sidebar__label">Menu utama</div>

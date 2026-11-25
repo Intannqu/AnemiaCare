@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\RiwayatController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SkriningController;
+use App\Http\Controllers\Admin\GejalaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -60,9 +61,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('/informasi-anemia/{informasi}', [InformasiAnemiaController::class, 'update'])->name('informasi-anemia.update');
     Route::delete('/informasi-anemia/{informasi}', [InformasiAnemiaController::class, 'destroy'])->name('informasi-anemia.destroy');
 
-    Route::get('/data-gejala', function () {
-        return view('admin.data-gejala');
-    })->name('data-gejala');
+    Route::get('/data-gejala', [GejalaController::class, 'index'])->name('data-gejala');
+    Route::post('/data-gejala', [GejalaController::class, 'store'])->name('data-gejala.store');
+    Route::put('/data-gejala/{gejala}', [GejalaController::class, 'update'])->name('data-gejala.update');
+    Route::delete('/data-gejala/{gejala}', [GejalaController::class, 'destroy'])->name('data-gejala.destroy');
 
     Route::get('/riwayat-pasien', [RiwayatController::class, 'index'])->name('riwayat');
     Route::delete('/riwayat-pasien/{screening}', [RiwayatController::class, 'destroy'])->name('riwayat.destroy');

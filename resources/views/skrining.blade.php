@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +26,9 @@
             text-decoration: none;
         }
 
-        button, input, select {
+        button,
+        input,
+        select {
             font: inherit;
         }
 
@@ -527,14 +530,13 @@
 
                             <div class="form-field">
                                 <label for="tanggal_lahir">Tanggal Lahir</label>
-                                <input type="date" id="tanggal_lahir"
-                                    name="tanggal_lahir" onchange="hitungUsia()">
+                                <input type="date" id="tanggal_lahir" name="tanggal_lahir" onchange="hitungUsia()">
                             </div>
 
                             <div class="form-field">
                                 <label for="usia">Usia</label>
-                                <input type="text" id="usia" name="usia"
-                                    placeholder="Terhitung otomatis" readonly>
+                                <input type="text" id="usia" name="usia" placeholder="Terhitung otomatis"
+                                    readonly>
                             </div>
 
                         </div>
@@ -560,7 +562,8 @@
                                 </div>
                                 <div class="radio-group">
                                     <label><input type="radio" name="kelemahan_kelelahan" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="kelemahan_kelelahan" value="Tidak"> Tidak</label>
+                                    <label><input type="radio" name="kelemahan_kelelahan" value="Tidak">
+                                        Tidak</label>
                                 </div>
                             </div>
 
@@ -619,74 +622,93 @@
                                     Apakah anda sering mengalami perubahan warna tinja
                                 </div>
                                 <div class="radio-group">
-                                    <label><input type="radio" name="perubahan_warna_tinja" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="perubahan_warna_tinja" value="Tidak"> Tidak</label>
+                                    <label><input type="radio" name="perubahan_warna_tinja" value="Ya">
+                                        Ya</label>
+                                    <label><input type="radio" name="perubahan_warna_tinja" value="Tidak">
+                                        Tidak</label>
                                 </div>
                             </div>
 
+                            @foreach ($gejalaTambahan as $g)
+                                <div class="symptom-row">
+                                    <div class="symptom-question">
+                                        Apakah anda mengalami {{ mb_strtolower($g->nama) }}
+                                    </div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="tambahan[{{ $g->kode }}]"
+                                                value="Ya"> Ya</label>
+                                        <label><input type="radio" name="tambahan[{{ $g->kode }}]"
+                                                value="Tidak"> Tidak</label>
+                                    </div>
+                                </div>
+                            @endforeach
+
                         </div>
                     </div>
                 </section>
+            </div>
+        </div>
+        </section>
 
-                <div class="button-container">
-                    <button type="button" class="result-button" onclick="periksaHasil()">
-                        <span>Periksa Hasil</span>
-                        <span class="button-arrow">→</span>
-                    </button>
+        <div class="button-container">
+            <button type="button" class="result-button" onclick="periksaHasil()">
+                <span>Periksa Hasil</span>
+                <span class="button-arrow">→</span>
+            </button>
+        </div>
+
+        </div>
+
+        <!-- SIDEBAR KANAN -->
+        <aside class="screening-sidebar">
+
+            <section class="sidebar-card">
+                <div class="sidebar-title">
+                    <span class="sidebar-icon">💡</span>
+                    Petunjuk Pengisian
                 </div>
 
-            </div>
-
-            <!-- SIDEBAR KANAN -->
-            <aside class="screening-sidebar">
-
-                <section class="sidebar-card">
-                    <div class="sidebar-title">
-                        <span class="sidebar-icon">💡</span>
-                        Petunjuk Pengisian
+                <div class="instruction-list">
+                    <div class="instruction-item">
+                        <span class="instruction-dot"></span>
+                        <p>Jawablah pertanyaan sesuai dengan kondisi anda</p>
                     </div>
 
-                    <div class="instruction-list">
-                        <div class="instruction-item">
-                            <span class="instruction-dot"></span>
-                            <p>Jawablah pertanyaan sesuai dengan kondisi anda</p>
-                        </div>
-
-                        <div class="instruction-item">
-                            <span class="instruction-dot"></span>
-                            <p>Jika anda mengalami gejala tersebut pilih "Ya"</p>
-                        </div>
-
-                        <div class="instruction-item">
-                            <span class="instruction-dot"></span>
-                            <p>Jika anda tidak mengalami gejala tersebut pilih "Tidak"</p>
-                        </div>
-
-                        <div class="instruction-item">
-                            <span class="instruction-dot"></span>
-                            <p>Pastikan seluruh pertanyaan telah terisi sebelum melanjutkan</p>
-                        </div>
-
-                        <div class="instruction-item">
-                            <span class="instruction-dot"></span>
-                            <p>Tekan tombol "Periksa Hasil" untuk melihat prediksi</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="sidebar-card blood-pressure-card">
-                    <div class="sidebar-title">
-                        <span class="sidebar-icon">🩺</span>
-                        Tekanan Darah
+                    <div class="instruction-item">
+                        <span class="instruction-dot"></span>
+                        <p>Jika anda mengalami gejala tersebut pilih "Ya"</p>
                     </div>
 
-                    <p>
-                        Menurut Kementerian Kesehatan (Kemenkes), tekanan darah
-                        yang normal adalah antara 90/60 mmHg dan 120/80 mmHg.
-                    </p>
-                </section>
+                    <div class="instruction-item">
+                        <span class="instruction-dot"></span>
+                        <p>Jika anda tidak mengalami gejala tersebut pilih "Tidak"</p>
+                    </div>
 
-            </aside>
+                    <div class="instruction-item">
+                        <span class="instruction-dot"></span>
+                        <p>Pastikan seluruh pertanyaan telah terisi sebelum melanjutkan</p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span class="instruction-dot"></span>
+                        <p>Tekan tombol "Periksa Hasil" untuk melihat prediksi</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sidebar-card blood-pressure-card">
+                <div class="sidebar-title">
+                    <span class="sidebar-icon">🩺</span>
+                    Tekanan Darah
+                </div>
+
+                <p>
+                    Menurut Kementerian Kesehatan (Kemenkes), tekanan darah
+                    yang normal adalah antara 90/60 mmHg dan 120/80 mmHg.
+                </p>
+            </section>
+
+        </aside>
         </div>
     </main>
 
@@ -765,7 +787,7 @@
                 'pusing',
                 'hipotensi',
                 'perubahan_warna_tinja'
-            ];
+            ].concat(@json($namaTambahan));
 
             for (const gejala of daftarGejala) {
                 const pilihan = document.querySelector(
@@ -777,7 +799,10 @@
                     const pertama = document.querySelector(
                         'input[name="' + gejala + '"]'
                     );
-                    pertama.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    pertama.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
                     return;
                 }
             }
@@ -789,13 +814,13 @@
                 tanggal_lahir: tanggalLahir
             };
 
-            daftarGejala.forEach(function (gejala) {
+            daftarGejala.forEach(function(gejala) {
                 kirim[gejala] = document.querySelector(
                     'input[name="' + gejala + '"]:checked'
                 ).value;
             });
 
-            Object.keys(kirim).forEach(function (kunci) {
+            Object.keys(kirim).forEach(function(kunci) {
                 const input = document.createElement('input');
                 input.type = 'hidden';
                 input.name = kunci;
@@ -812,4 +837,5 @@
     </script>
 
 </body>
+
 </html>

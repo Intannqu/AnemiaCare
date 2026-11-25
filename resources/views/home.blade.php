@@ -191,7 +191,7 @@
 
         /* ==================================================
            POPUP LOGIN
-           
+
            SATU-SATUNYA POPUP LOGIN
         ================================================== */
 
@@ -1445,7 +1445,7 @@
 
 
             <a
-                href="#skrining"
+                href="/skrining"
                 class="btn-screening"
             >
 

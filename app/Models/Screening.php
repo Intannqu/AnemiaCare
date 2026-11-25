@@ -76,16 +76,20 @@ class Screening extends Model
         return $this->hasil === self::HASIL_ANEMIA;
     }
 
-    /**
+        /**
      * Daftar gejala yang dialami pasien.
      *
      * @return list<string>
      */
     public function gejalaDialami(): array
     {
-        return collect(self::LABEL_GEJALA)
+        $inti = collect(self::LABEL_GEJALA)
             ->filter(fn (string $label, string $kode): bool => (int) ($this->fitur[$kode] ?? 0) === 1)
             ->values()
             ->all();
+
+        $tambahan = array_values((array) ($this->fitur['tambahan'] ?? []));
+
+        return array_merge($inti, $tambahan);
     }
 }

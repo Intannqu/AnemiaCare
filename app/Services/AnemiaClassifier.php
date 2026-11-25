@@ -37,8 +37,12 @@ class AnemiaClassifier
     /** Batas usia: 0 = di bawah 15 tahun, 1 = 15 tahun ke atas. */
     public const ADULT_AGE = 15;
 
-    /** @var list<int> */
-    public const SPLIT_PERCENTAGES = [90, 80, 70, 60, 50];
+    /**
+     * Rasio data latih (%) yang dievaluasi; sama dengan tabel perbandingan di RapidMiner (95:5 sampai 50:50).
+     *
+     * @var list<int>
+     */
+    public const SPLIT_PERCENTAGES = [95, 90, 85, 80, 75, 70, 65, 60, 55, 50];
 
     public const EVALUATION_SEED = 42;
 

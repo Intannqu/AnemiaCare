@@ -8,259 +8,259 @@
     <style>
         /* ===== MODAL EDIT INFORMASI ANEMIA ===== */
 
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(31, 20, 22, 0.55);
-    backdrop-filter: blur(4px);
-}
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(31, 20, 22, 0.55);
+            backdrop-filter: blur(4px);
+        }
 
-.modal-overlay.show {
-    display: flex;
-    animation: fadeIn 0.2s ease;
-}
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
 
-.modal-card {
-    width: 100%;
-    max-width: 560px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 1px solid #f0e4e5;
-    border-radius: 18px;
-    box-shadow: 0 24px 70px rgba(40, 10, 15, 0.20);
-    animation: slideUp 0.25s ease;
-}
+        .modal-card {
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #f0e4e5;
+            border-radius: 18px;
+            box-shadow: 0 24px 70px rgba(40, 10, 15, 0.20);
+            animation: slideUp 0.25s ease;
+        }
 
-.modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 24px 26px 20px;
-    border-bottom: 1px solid #f1e8e9;
-}
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 24px 26px 20px;
+            border-bottom: 1px solid #f1e8e9;
+        }
 
-.modal-heading {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-}
+        .modal-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
 
-.modal-icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    background: #fff0f1;
-    color: #b42332;
-    font-size: 22px;
-}
+        .modal-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #fff0f1;
+            color: #b42332;
+            font-size: 22px;
+        }
 
-.modal-header h2 {
-    margin: 1px 0 5px;
-    color: #292326;
-    font-size: 19px;
-    font-weight: 700;
-}
+        .modal-header h2 {
+            margin: 1px 0 5px;
+            color: #292326;
+            font-size: 19px;
+            font-weight: 700;
+        }
 
-.modal-header p {
-    color: #81767a;
-    font-size: 12px;
-    line-height: 1.6;
-}
+        .modal-header p {
+            color: #81767a;
+            font-size: 12px;
+            line-height: 1.6;
+        }
 
-.modal-close {
-    display: grid;
-    place-items: center;
-    width: 35px;
-    height: 35px;
-    flex-shrink: 0;
-    border: none;
-    border-radius: 9px;
-    background: #f8f5f5;
-    color: #76686b;
-    font-size: 23px;
-    cursor: pointer;
-    transition: 0.2s;
-}
+        .modal-close {
+            display: grid;
+            place-items: center;
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 9px;
+            background: #f8f5f5;
+            color: #76686b;
+            font-size: 23px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-.modal-close:hover {
-    background: #fff0f1;
-    color: #b42332;
-}
+        .modal-close:hover {
+            background: #fff0f1;
+            color: #b42332;
+        }
 
-.modal-body {
-    padding: 24px 26px;
-}
+        .modal-body {
+            padding: 24px 26px;
+        }
 
-.form-group {
-    margin-bottom: 21px;
-}
+        .form-group {
+            margin-bottom: 21px;
+        }
 
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    color: #383034;
-    font-size: 13px;
-    font-weight: 650;
-}
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #383034;
+            font-size: 13px;
+            font-weight: 650;
+        }
 
-.required-mark {
-    color: #b42332;
-}
+        .required-mark {
+            color: #b42332;
+        }
 
-.form-control {
-    display: block;
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #e6dadd;
-    border-radius: 10px;
-    outline: none;
-    background: #fff;
-    color: #292326;
-    font-size: 13px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e6dadd;
+            border-radius: 10px;
+            outline: none;
+            background: #fff;
+            color: #292326;
+            font-size: 13px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
 
-.form-control::placeholder {
-    color: #b0a5a8;
-}
+        .form-control::placeholder {
+            color: #b0a5a8;
+        }
 
-.form-control:focus {
-    border-color: #b42332;
-    box-shadow: 0 0 0 3px rgba(180, 35, 50, 0.09);
-}
+        .form-control:focus {
+            border-color: #b42332;
+            box-shadow: 0 0 0 3px rgba(180, 35, 50, 0.09);
+        }
 
-textarea.form-control {
-    min-height: 155px;
-    resize: vertical;
-    line-height: 1.7;
-}
+        textarea.form-control {
+            min-height: 155px;
+            resize: vertical;
+            line-height: 1.7;
+        }
 
-.field-hint {
-    margin-top: 7px;
-    color: #8d8184;
-    font-size: 11px;
-}
+        .field-hint {
+            margin-top: 7px;
+            color: #8d8184;
+            font-size: 11px;
+        }
 
-.modal-error {
-    display: none;
-    margin-bottom: 15px;
-    padding: 11px 13px;
-    border: 1px solid #f4d0d4;
-    border-radius: 9px;
-    background: #fff3f4;
-    color: #a21f2d;
-    font-size: 12px;
-}
+        .modal-error {
+            display: none;
+            margin-bottom: 15px;
+            padding: 11px 13px;
+            border: 1px solid #f4d0d4;
+            border-radius: 9px;
+            background: #fff3f4;
+            color: #a21f2d;
+            font-size: 12px;
+        }
 
-.modal-error.show {
-    display: block;
-}
+        .modal-error.show {
+            display: block;
+        }
 
-.modal-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    padding: 18px 26px 24px;
-    border-top: 1px solid #f1e8e9;
-    background: #fffdfd;
-}
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 18px 26px 24px;
+            border-top: 1px solid #f1e8e9;
+            background: #fffdfd;
+        }
 
-.modal-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 11px 19px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 650;
-    cursor: pointer;
-    transition: 0.2s;
-}
+        .modal-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 11px 19px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-.modal-btn-cancel {
-    border-color: #e7dcde;
-    background: #fff;
-    color: #62575a;
-}
+        .modal-btn-cancel {
+            border-color: #e7dcde;
+            background: #fff;
+            color: #62575a;
+        }
 
-.modal-btn-cancel:hover {
-    background: #f8f5f5;
-}
+        .modal-btn-cancel:hover {
+            background: #f8f5f5;
+        }
 
-.modal-btn-save {
-    background: #b42332;
-    color: #fff;
-}
+        .modal-btn-save {
+            background: #b42332;
+            color: #fff;
+        }
 
-.modal-btn-save:hover {
-    background: #901c28;
-    box-shadow: 0 4px 12px rgba(180, 35, 50, 0.2);
-}
+        .modal-btn-save:hover {
+            background: #901c28;
+            box-shadow: 0 4px 12px rgba(180, 35, 50, 0.2);
+        }
 
-.modal-btn:focus-visible,
-.modal-close:focus-visible {
-    outline: 3px solid rgba(180, 35, 50, 0.25);
-    outline-offset: 2px;
-}
+        .modal-btn:focus-visible,
+        .modal-close:focus-visible {
+            outline: 3px solid rgba(180, 35, 50, 0.25);
+            outline-offset: 2px;
+        }
 
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
 
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-@media (max-width: 520px) {
-    .modal-overlay {
-        padding: 12px;
-    }
+        @media (max-width: 520px) {
+            .modal-overlay {
+                padding: 12px;
+            }
 
-    .modal-card {
-        border-radius: 14px;
-    }
+            .modal-card {
+                border-radius: 14px;
+            }
 
-    .modal-header {
-        padding: 19px 18px;
-    }
+            .modal-header {
+                padding: 19px 18px;
+            }
 
-    .modal-body {
-        padding: 20px 18px;
-    }
+            .modal-body {
+                padding: 20px 18px;
+            }
 
-    .modal-footer {
-        padding: 16px 18px 19px;
-    }
+            .modal-footer {
+                padding: 16px 18px 19px;
+            }
 
-    .modal-header h2 {
-        font-size: 17px;
-    }
+            .modal-header h2 {
+                font-size: 17px;
+            }
 
-    .modal-footer .modal-btn {
-        flex: 1;
-        padding: 11px 12px;
-    }
-}
+            .modal-footer .modal-btn {
+                flex: 1;
+                padding: 11px 12px;
+            }
+        }
 
         :root {
             --primary: #b42332;
@@ -275,7 +275,7 @@ textarea.form-control {
             --shadow: 0 5px 20px rgba(70, 25, 30, .045);
         }
 
-        * {
+- {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -743,6 +743,14 @@ textarea.form-control {
             border-color: #d5e9fb;
         }
 
+        .edit-btn .icon-edit,
+        .delete-btn .icon-delete {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            display: block;
+        }
+
         .delete-btn {
             color: #d63848;
         }
@@ -1126,7 +1134,9 @@ textarea.form-control {
                                                 class="action-btn edit-btn"
                                                 title="Edit informasi"
                                                 aria-label="Edit {{ $item->judul }}"
-                                                onclick="bukaModal(JSON.parse(this.closest('tr').dataset.info))">✎</button>
+                                                onclick="bukaModal(JSON.parse(this.closest('tr').dataset.info))">
+                                            <img src="{{ asset('images/edit.png') }}" alt="Edit" class="icon-edit">
+                                        </button>
 
                                         <form method="POST"
                                               action="{{ route('admin.informasi-anemia.destroy', $item) }}"
@@ -1137,7 +1147,9 @@ textarea.form-control {
                                             <button type="submit"
                                                     class="action-btn delete-btn"
                                                     title="Hapus informasi"
-                                                    aria-label="Hapus {{ $item->judul }}">⌫</button>
+                                                    aria-label="Hapus {{ $item->judul }}">
+                                                <img src="{{ asset('images/delete.png') }}" alt="Hapus" class="icon-delete">
+                                            </button>
                                         </form>
                                     </div>
                                 </td>
