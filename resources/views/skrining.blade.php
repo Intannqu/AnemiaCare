@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,30 +55,11 @@
             flex-shrink: 0;
         }
 
-        .logo-symbol {
-            color: #c91e36;
-            font-size: 48px;
-            font-weight: bold;
-            line-height: 1;
-        }
-
-        .logo-name {
-            color: #a71926;
-            font-size: 27px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.1;
-        }
-
-        .logo-name span {
-            color: #e65360;
-        }
-
-        .logo-tagline {
-            color: #a71926;
-            font-size: 8px;
-            letter-spacing: .5px;
-            margin-top: 3px;
+        .logo-img {
+            display: block;
+            height: 46px;
+            width: auto;
+            object-fit: contain;
         }
 
         .nav-menu {
@@ -97,7 +77,8 @@
 
         .nav-link:hover,
         .nav-link.active {
-            border-bottom-color: #292020;
+            border-bottom-color: #b42332;
+            color: #b42332;
         }
 
         .login-button {
@@ -145,11 +126,11 @@
             font-size: 17px;
         }
 
-        /* ===== LAYOUT UTAMA ===== */
+        /* ===== LAYOUT UTAMA (TETAP 2 KOLOM DI SAMPING) ===== */
         .screening-layout {
             display: grid;
-            grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-            gap: 16px;
+            grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+            gap: 20px;
             align-items: start;
         }
 
@@ -304,6 +285,8 @@
 
         /* ===== PANEL KANAN ===== */
         .screening-sidebar {
+            position: sticky;
+            top: 20px;
             display: flex;
             flex-direction: column;
             gap: 24px;
@@ -387,16 +370,6 @@
             .nav-menu {
                 gap: 16px;
             }
-
-            .screening-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .screening-sidebar {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                align-items: start;
-            }
         }
 
         /* ===== RESPONSIVE HP ===== */
@@ -404,14 +377,6 @@
             .navbar-container {
                 padding: 16px;
                 min-height: auto;
-            }
-
-            .logo-name {
-                font-size: 23px;
-            }
-
-            .logo-symbol {
-                font-size: 40px;
             }
 
             .nav-menu {
@@ -439,6 +404,14 @@
 
             .page-heading p {
                 font-size: 15px;
+            }
+
+            .screening-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .screening-sidebar {
+                position: static;
             }
 
             .form-grid {
@@ -473,369 +446,234 @@
                 gap: 22px;
             }
 
-            .screening-sidebar {
-                grid-template-columns: 1fr;
-            }
-
             .button-container {
                 padding: 0 5px;
             }
         }
     </style>
 </head>
-
 <body>
 
     <!-- NAVBAR -->
-    @include('partials.navbar', ['active' => 'skrining', 'loginModal' => false])
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="{{ url('/') }}" class="logo">
+                <img src="{{ asset('images/logo-anemiacare.png') }}" alt="AnemiaCare" class="logo-img">
+            </a>
 
-    <!-- KONTEN -->
+            <nav class="nav-menu">
+                <a href="{{ url('/#informasi') }}" class="nav-link">Informasi Anemia</a>
+                <a href="{{ url('/tentang-sistem') }}" class="nav-link">Tentang Sistem</a>
+                <a href="{{ url('/skrining') }}" class="nav-link active">Skrining Anemia</a>
+            </nav>
+
+            <a href="{{ url('/admin/login') }}" class="login-button">Login Admin</a>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
     <main class="page-container">
+        <a href="{{ url('/') }}" class="back-link">← Kembali ke Beranda</a>
 
-        <a href="{{ route('home') }}" class="back-link">
-            ← Kembali
-        </a>
+        <div class="page-heading">
+            <h1>Skrining Anemia</h1>
+            <p>Isi data diri dan gejala yang Anda alami untuk mengetahui risiko anemia.</p>
+        </div>
 
-        <section class="page-heading">
-            <h1>Deteksi Dini Anemia</h1>
-            <p>Silahkan isi gejala yang anda rasakan saat ini.</p>
-        </section>
-
+        <!-- LAYOUT 2 KOLOM: FORM DI KIRI, PETUNJUK & TEKANAN DARAH DI KANAN -->
         <div class="screening-layout">
 
-            <!-- BAGIAN KIRI -->
+            <!-- KOLOM KIRI -->
             <div class="screening-main">
-
-                <!-- DATA DIRI -->
-                <section class="screening-card">
-                    <div class="card-title">Data Diri</div>
-
-                    <div class="card-content">
-                        <div class="form-grid">
-
-                            <div class="form-field">
-                                <label for="nama">Nama</label>
-                                <input type="text" id="nama" name="nama" value="{{ old('nama') }}"
-                                    placeholder="Tulis Nama Anda">
-                            </div>
-
-                            <div class="form-field">
-                                <label for="jenis_kelamin">Jenis Kelamin</label>
-                                <select id="jenis_kelamin" name="jenis_kelamin">
-                                    <option value="">Pilih Jenis Kelamin</option>
-                                    <option value="Laki-laki">Laki-laki</option>
-                                    <option value="Perempuan">Perempuan</option>
-                                </select>
-                            </div>
-
-                            <div class="form-field">
-                                <label for="tanggal_lahir">Tanggal Lahir</label>
-                                <input type="date" id="tanggal_lahir" name="tanggal_lahir" onchange="hitungUsia()">
-                            </div>
-
-                            <div class="form-field">
-                                <label for="usia">Usia</label>
-                                <input type="text" id="usia" name="usia" placeholder="Terhitung otomatis"
-                                    readonly>
-                            </div>
-
-                        </div>
+                @if ($errors->any())
+                    <div class="message error">
+                        {{ $errors->first() }}
                     </div>
-                </section>
+                @endif
 
-                <!-- GEJALA -->
-                <section class="screening-card">
-                    <div class="card-title">Gejala</div>
+                <div id="validationMessage" class="message"></div>
 
-                    <div class="card-content">
-                        <p class="instruction">
-                            Pilih gejala yang anda rasakan saat ini dengan jujur!
-                        </p>
+                <form id="screeningForm" method="POST" action="{{ url('/skrining') }}">
+                    @csrf
 
-                        <div id="pesan-error" class="message"></div>
-
-                        <div class="symptom-list">
-
-                            <div class="symptom-row">
-                                <div class="symptom-question">
-                                    Apakah anda sering merasakan kelemahan dan kelelahan
+                    <!-- DATA DIRI -->
+                    <section class="screening-card">
+                        <div class="card-title">Data Diri</div>
+                        <div class="card-content">
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="nama">Nama Lengkap</label>
+                                    <input type="text" id="nama" name="nama" value="{{ old('nama') }}" placeholder="Masukkan nama lengkap" required>
                                 </div>
-                                <div class="radio-group">
-                                    <label><input type="radio" name="kelemahan_kelelahan" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="kelemahan_kelelahan" value="Tidak">
-                                        Tidak</label>
+
+                                <div class="form-field">
+                                    <label for="jenis_kelamin">Jenis Kelamin</label>
+                                    <select id="jenis_kelamin" name="jenis_kelamin" required>
+                                        <option value="" disabled {{ old('jenis_kelamin') ? '' : 'selected' }}>Pilih jenis kelamin</option>
+                                        <option value="Perempuan" {{ old('jenis_kelamin') === 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                                        <option value="Laki-laki" {{ old('jenis_kelamin') === 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="usia">Usia (Tahun)</label>
+                                    <input type="number" id="usia" name="usia" value="{{ old('usia') }}" min="1" max="120" placeholder="Contoh: 21" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="tanggal_skrining">Tanggal Skrining</label>
+                                    <input type="text" id="tanggal_skrining" value="{{ now()->format('d/m/Y') }}" readonly>
                                 </div>
                             </div>
+                        </div>
+                    </section>
 
-                            <div class="symptom-row">
-                                <div class="symptom-question">
-                                    Apakah anda merasakan jantung berdebar-debar (palpitasi)
-                                </div>
-                                <div class="radio-group">
-                                    <label><input type="radio" name="jantung_berdebar" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="jantung_berdebar" value="Tidak"> Tidak</label>
-                                </div>
-                            </div>
+                    <!-- DAFTAR GEJALA -->
+                    <section class="screening-card">
+                        <div class="card-title">Gejala yang Dialami</div>
+                        <div class="card-content">
+                            <p class="instruction">Pilih "Ya" jika Anda mengalami gejala berikut, atau "Tidak" jika tidak mengalaminya.</p>
 
-                            <div class="symptom-row">
-                                <div class="symptom-question">
-                                    Apakah anda sering merasa sesak napas
-                                </div>
-                                <div class="radio-group">
-                                    <label><input type="radio" name="sesak_napas" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="sesak_napas" value="Tidak"> Tidak</label>
-                                </div>
-                            </div>
-
-                            <div class="symptom-row">
-                                <div class="symptom-question">
-                                    Apakah anda terlihat pucat
-                                </div>
-                                <div class="radio-group">
-                                    <label><input type="radio" name="pucat" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="pucat" value="Tidak"> Tidak</label>
-                                </div>
-                            </div>
-
-                            <div class="symptom-row">
-                                <div class="symptom-question">
-                                    Apakah anda sering merasakan pusing
-                                </div>
-                                <div class="radio-group">
-                                    <label><input type="radio" name="pusing" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="pusing" value="Tidak"> Tidak</label>
-                                </div>
-                            </div>
-
-                            <div class="symptom-row">
-                                <div class="symptom-question">
-                                    Apakah anda mengalami hipotensi (tekanan darah rendah)
-                                </div>
-                                <div class="radio-group">
-                                    <label><input type="radio" name="hipotensi" value="Ya"> Ya</label>
-                                    <label><input type="radio" name="hipotensi" value="Tidak"> Tidak</label>
-                                </div>
-                            </div>
-
-                            <div class="symptom-row">
-                                <div class="symptom-question">
-                                    Apakah anda sering mengalami perubahan warna tinja
-                                </div>
-                                <div class="radio-group">
-                                    <label><input type="radio" name="perubahan_warna_tinja" value="Ya">
-                                        Ya</label>
-                                    <label><input type="radio" name="perubahan_warna_tinja" value="Tidak">
-                                        Tidak</label>
-                                </div>
-                            </div>
-
-                            @foreach ($gejalaTambahan as $g)
+                            <div class="symptom-list">
                                 <div class="symptom-row">
-                                    <div class="symptom-question">
-                                        Apakah anda mengalami {{ mb_strtolower($g->nama) }}
-                                    </div>
+                                    <div class="symptom-question">Apakah Anda sering merasa lemah, lesu, dan mudah lelah saat beraktivitas?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="tambahan[{{ $g->kode }}]"
-                                                value="Ya"> Ya</label>
-                                        <label><input type="radio" name="tambahan[{{ $g->kode }}]"
-                                                value="Tidak"> Tidak</label>
+                                        <label><input type="radio" name="kelemahan" value="1" {{ old('kelemahan') === '1' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="kelemahan" value="0" {{ old('kelemahan') === '0' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
-                            @endforeach
 
+                                <div class="symptom-row">
+                                    <div class="symptom-question">Apakah Anda sering merasa pusing atau berkunang-kunang?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="pusing" value="1" {{ old('pusing') === '1' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="pusing" value="0" {{ old('pusing') === '0' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-row">
+                                    <div class="symptom-question">Apakah jantung Anda sering berdebar lebih cepat dari biasanya?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="jantung_berdebar" value="1" {{ old('jantung_berdebar') === '1' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="jantung_berdebar" value="0" {{ old('jantung_berdebar') === '0' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-row">
+                                    <div class="symptom-question">Apakah Anda sering mengalami sesak napas atau napas pendek saat beraktivitas?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="sesak_napas" value="1" {{ old('sesak_napas') === '1' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="sesak_napas" value="0" {{ old('sesak_napas') === '0' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-row">
+                                    <div class="symptom-question">Apakah Anda mengalami hipotensi (tekanan darah rendah)?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="hipotensi" value="1" {{ old('hipotensi') === '1' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="hipotensi" value="0" {{ old('hipotensi') === '0' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-row">
+                                    <div class="symptom-question">Apakah anda sering mengalami perubahan warna tinja?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="perubahan_warna_tinja" value="1" {{ old('perubahan_warna_tinja') === '1' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="perubahan_warna_tinja" value="0" {{ old('perubahan_warna_tinja') === '0' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-row">
+                                    <div class="symptom-question">Apakah kulit atau bagian dalam kelopak mata Anda tampak pucat?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="pucat" value="1" {{ old('pucat') === '1' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="pucat" value="0" {{ old('pucat') === '0' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="button-container">
+                        <button type="submit" class="result-button">
+                            <span>Periksa Hasil</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- KOLOM KANAN (BERADA DI DALAM .screening-layout) -->
+            <aside class="screening-sidebar">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">
+                        <span class="sidebar-icon">💡</span>
+                        <span>Petunjuk Pengisian</span>
+                    </div>
+
+                    <div class="instruction-list">
+                        <div class="instruction-item">
+                            <span class="instruction-dot"></span>
+                            <p>Jawablah pertanyaan sesuai dengan kondisi anda</p>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="instruction-dot"></span>
+                            <p>Jika anda mengalami gejala tersebut pilih "Ya"</p>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="instruction-dot"></span>
+                            <p>Jika anda tidak mengalami gejala tersebut pilih "Tidak"</p>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="instruction-dot"></span>
+                            <p>Pastikan seluruh pertanyaan telah terisi sebelum melanjutkan</p>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="instruction-dot"></span>
+                            <p>Tekan tombol "Periksa Hasil" untuk melihat prediksi</p>
                         </div>
                     </div>
-                </section>
-            </div>
-        </div>
-        </section>
-
-        <div class="button-container">
-            <button type="button" class="result-button" onclick="periksaHasil()">
-                <span>Periksa Hasil</span>
-                <span class="button-arrow">→</span>
-            </button>
-        </div>
-
-        </div>
-
-        <!-- SIDEBAR KANAN -->
-        <aside class="screening-sidebar">
-
-            <section class="sidebar-card">
-                <div class="sidebar-title">
-                    <span class="sidebar-icon">💡</span>
-                    Petunjuk Pengisian
                 </div>
 
-                <div class="instruction-list">
-                    <div class="instruction-item">
-                        <span class="instruction-dot"></span>
-                        <p>Jawablah pertanyaan sesuai dengan kondisi anda</p>
+                <div class="sidebar-card blood-pressure-card">
+                    <div class="sidebar-title">
+                        <span class="sidebar-icon">🩺</span>
+                        <span>Tekanan Darah</span>
                     </div>
-
-                    <div class="instruction-item">
-                        <span class="instruction-dot"></span>
-                        <p>Jika anda mengalami gejala tersebut pilih "Ya"</p>
-                    </div>
-
-                    <div class="instruction-item">
-                        <span class="instruction-dot"></span>
-                        <p>Jika anda tidak mengalami gejala tersebut pilih "Tidak"</p>
-                    </div>
-
-                    <div class="instruction-item">
-                        <span class="instruction-dot"></span>
-                        <p>Pastikan seluruh pertanyaan telah terisi sebelum melanjutkan</p>
-                    </div>
-
-                    <div class="instruction-item">
-                        <span class="instruction-dot"></span>
-                        <p>Tekan tombol "Periksa Hasil" untuk melihat prediksi</p>
-                    </div>
+                    <p>Menurut Kementerian Kesehatan (Kemenkes), tekanan darah yang normal adalah antara 90/60 mmHg dan 120/80 mmHg.</p>
                 </div>
-            </section>
+            </aside>
 
-            <section class="sidebar-card blood-pressure-card">
-                <div class="sidebar-title">
-                    <span class="sidebar-icon">🩺</span>
-                    Tekanan Darah
-                </div>
-
-                <p>
-                    Menurut Kementerian Kesehatan (Kemenkes), tekanan darah
-                    yang normal adalah antara 90/60 mmHg dan 120/80 mmHg.
-                </p>
-            </section>
-
-        </aside>
         </div>
     </main>
 
-    <form id="form-skrining" method="POST" action="{{ route('skrining.proses') }}" hidden>
-        @csrf
-    </form>
-
-    <!-- JAVASCRIPT -->
     <script>
-        function hitungUsia() {
-            const inputTanggal = document.getElementById('tanggal_lahir');
-            const inputUsia = document.getElementById('usia');
-
-            if (!inputTanggal.value) {
-                inputUsia.value = '';
-                return;
-            }
-
-            const lahir = new Date(inputTanggal.value + 'T00:00:00');
-            const sekarang = new Date();
-
-            if (lahir > sekarang) {
-                inputUsia.value = '';
-                tampilkanPesan('Tanggal lahir tidak boleh di masa depan.');
-                return;
-            }
-
-            let usia = sekarang.getFullYear() - lahir.getFullYear();
-            const selisihBulan = sekarang.getMonth() - lahir.getMonth();
-
-            if (
-                selisihBulan < 0 ||
-                (selisihBulan === 0 && sekarang.getDate() < lahir.getDate())
-            ) {
-                usia--;
-            }
-
-            inputUsia.value = usia + ' tahun';
-            hapusPesan();
-        }
-
-        function tampilkanPesan(pesan) {
-            const elemen = document.getElementById('pesan-error');
-            elemen.textContent = pesan;
-            elemen.className = 'message error';
-        }
-
-        function hapusPesan() {
-            const elemen = document.getElementById('pesan-error');
-            elemen.textContent = '';
-            elemen.className = 'message';
-        }
-
-        function periksaHasil() {
-            hapusPesan();
-
+        document.getElementById('screeningForm').addEventListener('submit', function (event) {
+            const messageBox = document.getElementById('validationMessage');
             const nama = document.getElementById('nama').value.trim();
             const jenisKelamin = document.getElementById('jenis_kelamin').value;
-            const tanggalLahir = document.getElementById('tanggal_lahir').value;
-
-            if (!nama || !jenisKelamin || !tanggalLahir) {
-                tampilkanPesan('Silakan lengkapi nama, jenis kelamin, dan tanggal lahir.');
-                return;
-            }
-
-            if (!document.getElementById('usia').value) {
-                tampilkanPesan('Tanggal lahir belum valid. Silakan periksa kembali.');
-                return;
-            }
-
-            const daftarGejala = [
-                'kelemahan_kelelahan',
+            const usia = document.getElementById('usia').value;
+            const symptoms = [
+                'kelemahan',
+                'pusing',
                 'jantung_berdebar',
                 'sesak_napas',
-                'pucat',
-                'pusing',
                 'hipotensi',
-                'perubahan_warna_tinja'
-            ].concat(@json($namaTambahan));
+                'perubahan_warna_tinja',
+                'pucat'
+            ];
 
-            for (const gejala of daftarGejala) {
-                const pilihan = document.querySelector(
-                    'input[name="' + gejala + '"]:checked'
-                );
+            const allAnswered = symptoms.every(function (name) {
+                return document.querySelector('input[name="' + name + '"]:checked') !== null;
+            });
 
-                if (!pilihan) {
-                    tampilkanPesan('Silakan jawab seluruh pertanyaan gejala sebelum melanjutkan.');
-                    const pertama = document.querySelector(
-                        'input[name="' + gejala + '"]'
-                    );
-                    pertama.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
-                    return;
-                }
+            if (!nama || !jenisKelamin || !usia || !allAnswered) {
+                event.preventDefault();
+                messageBox.textContent = 'Pastikan data diri dan seluruh pertanyaan gejala telah diisi sebelum menekan "Periksa Hasil".';
+                messageBox.className = 'message error';
+                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
-
-            const form = document.getElementById('form-skrining');
-            const kirim = {
-                nama: nama,
-                jenis_kelamin: jenisKelamin,
-                tanggal_lahir: tanggalLahir
-            };
-
-            daftarGejala.forEach(function(gejala) {
-                kirim[gejala] = document.querySelector(
-                    'input[name="' + gejala + '"]:checked'
-                ).value;
-            });
-
-            Object.keys(kirim).forEach(function(kunci) {
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = kunci;
-                input.value = kirim[kunci];
-                form.appendChild(input);
-            });
-
-            form.submit();
-        }
-
-        @if ($errors->any())
-            tampilkanPesan(@json($errors->first()));
-        @endif
+        });
     </script>
-
 </body>
-
 </html>

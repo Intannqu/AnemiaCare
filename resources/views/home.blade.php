@@ -1239,8 +1239,8 @@
 <body>
 
 @php
-    $pengertian = $informasi->get('pengertian', collect())->first();
-    $gejalaInfo = $informasi->get('gejala', collect())->first();
+    $pengertian = $informasi->get('pengertian', collect());
+    $gejalaInfo = $informasi->get('gejala', collect());
     $penyebab = $informasi->get('penyebab', collect());
     $pencegahan = $informasi->get('pencegahan', collect());
     $lainnya = $informasi->get('lainnya', collect());
@@ -1489,7 +1489,7 @@
     <div class="container">
 
 
-        @if ($pengertian)
+        @foreach ($pengertian as $item)
 
         <div class="anemia-card">
 
@@ -1503,12 +1503,12 @@
             <div>
 
                 <h2>
-                    {{ $pengertian->judul }}
+                    {{ $item->judul }}
                 </h2>
 
 
                 <p>
-                    {!! nl2br(e($pengertian->deskripsi)) !!}
+                    {!! nl2br(e($item->deskripsi)) !!}
                 </p>
 
             </div>
@@ -1516,7 +1516,7 @@
 
         </div>
 
-        @endif
+        @endforeach
 
 
         <!-- GEJALA -->
@@ -1531,11 +1531,11 @@
             </h2>
 
 
-            @if ($gejalaInfo)
+            @foreach ($gejalaInfo as $item)
                 <p class="symptom-intro">
-                    {!! nl2br(e($gejalaInfo->deskripsi)) !!}
+                    {!! nl2br(e($item->deskripsi)) !!}
                 </p>
-            @endif
+            @endforeach
 
 
             <div class="symptoms">
@@ -1765,6 +1765,10 @@
             @foreach ($lainnya as $item)
 
                 <article class="other-card">
+
+                    <div class="prevention-icon">
+                        {{ $item->ikon ?: '🩺' }}
+                    </div>
 
                     <h3>
                         {{ $item->judul }}
