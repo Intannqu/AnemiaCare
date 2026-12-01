@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skrining Anemia | AnemiaCare</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-anemiacare.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-anemiacare.png') }}">
 
     <style>
         /* ===== PENGATURAN DASAR ===== */
@@ -196,6 +198,7 @@
 
         .form-field input[readonly] {
             background: #f3eeee;
+            cursor: not-allowed;
         }
 
         /* ===== DAFTAR GEJALA ===== */
@@ -516,13 +519,13 @@
                                 </div>
 
                                 <div class="form-field">
-                                    <label for="usia">Usia (Tahun)</label>
-                                    <input type="number" id="usia" name="usia" value="{{ old('usia') }}" min="1" max="120" placeholder="Contoh: 21" required>
+                                    <label for="tanggal_lahir">Tanggal Lahir</label>
+                                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" min="1900-01-01" max="{{ date('Y-m-d') }}" required>
                                 </div>
 
                                 <div class="form-field">
-                                    <label for="tanggal_skrining">Tanggal Skrining</label>
-                                    <input type="text" id="tanggal_skrining" value="{{ now()->format('d/m/Y') }}" readonly>
+                                    <label for="usia">Usia (Tahun)</label>
+                                    <input type="number" id="usia" name="usia" value="{{ old('usia') }}" placeholder="Otomatis dari tanggal lahir" readonly required>
                                 </div>
                             </div>
                         </div>
@@ -603,7 +606,7 @@
                 </form>
             </div>
 
-            <!-- KOLOM KANAN (BERADA DI DALAM .screening-layout) -->
+            <!-- KOLOM KANAN -->
             <aside class="screening-sidebar">
                 <div class="sidebar-card">
                     <div class="sidebar-title">
@@ -648,11 +651,47 @@
     </main>
 
     <script>
+        const tanggalLahirInput = document.getElementById('tanggal_lahir');
+        const usiaInput = document.getElementById('usia');
+
+        function hitungUsia() {
+            const nilaiTanggal = tanggalLahirInput.value;
+            if (!nilaiTanggal) {
+                usiaInput.value = '';
+                return;
+            }
+
+            const birthDate = new Date(nilaiTanggal + 'T00:00:00');
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (isNaN(birthDate.getTime()) || birthDate > today || birthDate.getFullYear() < 1900) {
+                usiaInput.value = '';
+                return;
+            }
+
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            usiaInput.value = age >= 0 ? age : '';
+        }
+
+        tanggalLahirInput.addEventListener('input', hitungUsia);
+        tanggalLahirInput.addEventListener('change', hitungUsia);
+        if (tanggalLahirInput.value) {
+            hitungUsia();
+        }
+
         document.getElementById('screeningForm').addEventListener('submit', function (event) {
             const messageBox = document.getElementById('validationMessage');
             const nama = document.getElementById('nama').value.trim();
             const jenisKelamin = document.getElementById('jenis_kelamin').value;
-            const usia = document.getElementById('usia').value;
+            const tanggalLahir = tanggalLahirInput.value;
+            const usia = usiaInput.value;
             const symptoms = [
                 'kelemahan',
                 'pusing',
@@ -667,9 +706,9 @@
                 return document.querySelector('input[name="' + name + '"]:checked') !== null;
             });
 
-            if (!nama || !jenisKelamin || !usia || !allAnswered) {
+            if (!nama || !jenisKelamin || !tanggalLahir || usia === '' || !allAnswered) {
                 event.preventDefault();
-                messageBox.textContent = 'Pastikan data diri dan seluruh pertanyaan gejala telah diisi sebelum menekan "Periksa Hasil".';
+                messageBox.textContent = 'Pastikan data diri (termasuk tanggal lahir yang valid) dan seluruh pertanyaan gejala telah diisi sebelum menekan "Periksa Hasil".';
                 messageBox.className = 'message error';
                 messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }

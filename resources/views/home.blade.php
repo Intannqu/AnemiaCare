@@ -9,6 +9,9 @@
 
     <title>AnemiaCare | Sistem Deteksi Dini Penyakit Anemia</title>
 
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-anemiacare.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-anemiacare.png') }}">
+
 
     <style>
 
