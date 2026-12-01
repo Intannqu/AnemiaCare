@@ -541,58 +541,68 @@
                                 <div class="symptom-row">
                                     <div class="symptom-question">Apakah Anda sering merasa lemah, lesu, dan mudah lelah saat beraktivitas?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="kelemahan" value="1" {{ old('kelemahan') === '1' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="kelemahan" value="0" {{ old('kelemahan') === '0' ? 'checked' : '' }}> Tidak</label>
+                                        <label><input type="radio" name="kelemahan_kelelahan" value="Ya" {{ old('kelemahan_kelelahan') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="kelemahan_kelelahan" value="Tidak" {{ old('kelemahan_kelelahan') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
 
                                 <div class="symptom-row">
                                     <div class="symptom-question">Apakah Anda sering merasa pusing atau berkunang-kunang?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="pusing" value="1" {{ old('pusing') === '1' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="pusing" value="0" {{ old('pusing') === '0' ? 'checked' : '' }}> Tidak</label>
+                                        <label><input type="radio" name="pusing" value="Ya" {{ old('pusing') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="pusing" value="Tidak" {{ old('pusing') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
 
                                 <div class="symptom-row">
                                     <div class="symptom-question">Apakah jantung Anda sering berdebar lebih cepat dari biasanya?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="jantung_berdebar" value="1" {{ old('jantung_berdebar') === '1' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="jantung_berdebar" value="0" {{ old('jantung_berdebar') === '0' ? 'checked' : '' }}> Tidak</label>
+                                        <label><input type="radio" name="jantung_berdebar" value="Ya" {{ old('jantung_berdebar') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="jantung_berdebar" value="Tidak" {{ old('jantung_berdebar') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
 
                                 <div class="symptom-row">
                                     <div class="symptom-question">Apakah Anda sering mengalami sesak napas atau napas pendek saat beraktivitas?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="sesak_napas" value="1" {{ old('sesak_napas') === '1' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="sesak_napas" value="0" {{ old('sesak_napas') === '0' ? 'checked' : '' }}> Tidak</label>
+                                        <label><input type="radio" name="sesak_napas" value="Ya" {{ old('sesak_napas') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="sesak_napas" value="Tidak" {{ old('sesak_napas') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
 
                                 <div class="symptom-row">
                                     <div class="symptom-question">Apakah Anda mengalami hipotensi (tekanan darah rendah)?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="hipotensi" value="1" {{ old('hipotensi') === '1' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="hipotensi" value="0" {{ old('hipotensi') === '0' ? 'checked' : '' }}> Tidak</label>
+                                        <label><input type="radio" name="hipotensi" value="Ya" {{ old('hipotensi') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="hipotensi" value="Tidak" {{ old('hipotensi') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
 
                                 <div class="symptom-row">
                                     <div class="symptom-question">Apakah anda sering mengalami perubahan warna tinja?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="perubahan_warna_tinja" value="1" {{ old('perubahan_warna_tinja') === '1' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="perubahan_warna_tinja" value="0" {{ old('perubahan_warna_tinja') === '0' ? 'checked' : '' }}> Tidak</label>
+                                        <label><input type="radio" name="perubahan_warna_tinja" value="Ya" {{ old('perubahan_warna_tinja') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="perubahan_warna_tinja" value="Tidak" {{ old('perubahan_warna_tinja') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
 
                                 <div class="symptom-row">
                                     <div class="symptom-question">Apakah kulit atau bagian dalam kelopak mata Anda tampak pucat?</div>
                                     <div class="radio-group">
-                                        <label><input type="radio" name="pucat" value="1" {{ old('pucat') === '1' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="pucat" value="0" {{ old('pucat') === '0' ? 'checked' : '' }}> Tidak</label>
+                                        <label><input type="radio" name="pucat" value="Ya" {{ old('pucat') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="pucat" value="Tidak" {{ old('pucat') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
+
+                                @foreach ($gejalaTambahan as $g)
+                                    <div class="symptom-row">
+                                        <div class="symptom-question">Apakah Anda mengalami {{ mb_strtolower($g->nama) }}?</div>
+                                        <div class="radio-group">
+                                            <label><input type="radio" name="tambahan[{{ $g->kode }}]" value="Ya" {{ old('tambahan.'.$g->kode) === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                            <label><input type="radio" name="tambahan[{{ $g->kode }}]" value="Tidak" {{ old('tambahan.'.$g->kode) === 'Tidak' ? 'checked' : '' }}> Tidak</label>
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                     </section>
@@ -693,14 +703,14 @@
             const tanggalLahir = tanggalLahirInput.value;
             const usia = usiaInput.value;
             const symptoms = [
-                'kelemahan',
+                'kelemahan_kelelahan',
                 'pusing',
                 'jantung_berdebar',
                 'sesak_napas',
                 'hipotensi',
                 'perubahan_warna_tinja',
                 'pucat'
-            ];
+            ].concat(@json($namaTambahan));
 
             const allAnswered = symptoms.every(function (name) {
                 return document.querySelector('input[name="' + name + '"]:checked') !== null;
