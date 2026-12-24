@@ -545,7 +545,7 @@
                     <div class="result-icon" aria-hidden="true">⚠️</div>
 
                     <div class="result-copy">
-                        <h2>Potensi Mengalami Anemia</h2>
+                        <h2>Berpotensi Mengalami Anemia</h2>
                         <p>
                             Berdasarkan gejala yang Anda masukkan, terdapat
                             potensi Anda mengalami anemia.
