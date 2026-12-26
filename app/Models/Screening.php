@@ -37,8 +37,8 @@ class Screening extends Model
         'sesak_napas' => 'Sesak napas',
         'pucat' => 'Pucat',
         'pusing' => 'Pusing',
-        'perubahan_warna_tinja' => 'Perubahan warna tinja',
         'hipotensi' => 'Tekanan darah rendah',
+        'perubahan_warna_tinja' => 'Perubahan warna tinja',
     ];
 
     /**

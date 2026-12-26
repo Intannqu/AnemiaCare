@@ -547,14 +547,6 @@
                                 </div>
 
                                 <div class="symptom-row">
-                                    <div class="symptom-question">Apakah Anda sering merasa pusing atau berkunang-kunang?</div>
-                                    <div class="radio-group">
-                                        <label><input type="radio" name="pusing" value="Ya" {{ old('pusing') === 'Ya' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="pusing" value="Tidak" {{ old('pusing') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
-                                    </div>
-                                </div>
-
-                                <div class="symptom-row">
                                     <div class="symptom-question">Apakah jantung Anda sering berdebar lebih cepat dari biasanya?</div>
                                     <div class="radio-group">
                                         <label><input type="radio" name="jantung_berdebar" value="Ya" {{ old('jantung_berdebar') === 'Ya' ? 'checked' : '' }} required> Ya</label>
@@ -571,6 +563,22 @@
                                 </div>
 
                                 <div class="symptom-row">
+                                    <div class="symptom-question">Apakah kulit atau bagian dalam kelopak mata Anda tampak pucat?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="pucat" value="Ya" {{ old('pucat') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="pucat" value="Tidak" {{ old('pucat') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-row">
+                                    <div class="symptom-question">Apakah Anda sering merasa pusing atau berkunang-kunang?</div>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="pusing" value="Ya" {{ old('pusing') === 'Ya' ? 'checked' : '' }} required> Ya</label>
+                                        <label><input type="radio" name="pusing" value="Tidak" {{ old('pusing') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-row">
                                     <div class="symptom-question">Apakah Anda mengalami hipotensi (tekanan darah rendah)?</div>
                                     <div class="radio-group">
                                         <label><input type="radio" name="hipotensi" value="Ya" {{ old('hipotensi') === 'Ya' ? 'checked' : '' }} required> Ya</label>
@@ -583,14 +591,6 @@
                                     <div class="radio-group">
                                         <label><input type="radio" name="perubahan_warna_tinja" value="Ya" {{ old('perubahan_warna_tinja') === 'Ya' ? 'checked' : '' }} required> Ya</label>
                                         <label><input type="radio" name="perubahan_warna_tinja" value="Tidak" {{ old('perubahan_warna_tinja') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
-                                    </div>
-                                </div>
-
-                                <div class="symptom-row">
-                                    <div class="symptom-question">Apakah kulit atau bagian dalam kelopak mata Anda tampak pucat?</div>
-                                    <div class="radio-group">
-                                        <label><input type="radio" name="pucat" value="Ya" {{ old('pucat') === 'Ya' ? 'checked' : '' }} required> Ya</label>
-                                        <label><input type="radio" name="pucat" value="Tidak" {{ old('pucat') === 'Tidak' ? 'checked' : '' }}> Tidak</label>
                                     </div>
                                 </div>
 
@@ -704,12 +704,12 @@
             const usia = usiaInput.value;
             const symptoms = [
                 'kelemahan_kelelahan',
-                'pusing',
                 'jantung_berdebar',
                 'sesak_napas',
+                'pucat',
+                'pusing',
                 'hipotensi',
-                'perubahan_warna_tinja',
-                'pucat'
+                'perubahan_warna_tinja'
             ].concat(@json($namaTambahan));
 
             const allAnswered = symptoms.every(function (name) {

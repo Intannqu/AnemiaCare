@@ -35,14 +35,13 @@ beforeEach(function () {
     $this->seed([TrainingRecordSeeder::class, NaiveBayesModelSeeder::class]);
 });
 
-it('imports the research dataset and trains an active model from it', function () {
+it('imports train and test data and reproduces the evaluation', function () {
     $model = NaiveBayesModel::query()->where('is_active', true)->sole();
 
-    expect(TrainingRecord::query()->count())->toBe(242)
-        ->and(TrainingRecord::query()->where('label', 1)->count())->toBe(123)
-        ->and($model->sample_count)->toBe(242)
-        ->and($model->parameters['likelihoods'][1]['perubahan_warna_tinja'])->toBeGreaterThan(0.5)
-        ->and($model->parameters['likelihoods'][0]['perubahan_warna_tinja'])->toBeLessThan(0.05);
+    expect(TrainingRecord::query()->where('jenis_data', 'latih')->count())->toBe(121)
+        ->and(TrainingRecord::query()->where('jenis_data', 'uji')->count())->toBe(121)
+        ->and($model->sample_count)->toBe(121)
+        ->and($model->metrics['confusion_matrix'])->toBe(['tp' => 53, 'fp' => 7, 'fn' => 8, 'tn' => 53]);
 });
 
 it('classifies symptoms as anemia and stores the screening without requiring login', function () {
@@ -71,15 +70,15 @@ it('classifies an adult without symptoms as not anemia', function () {
     $screening = Screening::query()->sole();
 
     expect($screening->hasil)->toBe('tidak_anemia')
-        ->and($screening->fitur['usia'])->toBe(1);
+        ->and($screening->fitur['usia'])->toBeGreaterThan(30);
 
     $this->get(route('hasil.deteksi', $screening))->assertSee('Kemungkinan Tidak Terdapat Gejala Anemia');
 });
 
-it('encodes age under 15 as 0', function () {
+it('keeps age as a number', function () {
     $this->post(route('skrining.proses'), skriningInput(['tanggal_lahir' => now()->subYears(5)->toDateString()]));
 
-    expect(Screening::query()->sole()->fitur['usia'])->toBe(0);
+    expect(Screening::query()->sole()->fitur['usia'])->toBe(5);
 });
 
 it('rejects invalid screening input', function (array $overrides, string $field) {

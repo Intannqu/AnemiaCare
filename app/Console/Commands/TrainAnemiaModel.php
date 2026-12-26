@@ -8,52 +8,32 @@ use RuntimeException;
 
 class TrainAnemiaModel extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'anemia:train {--alpha=1 : Parameter Laplace smoothing}';
+    protected $signature = 'anemia:train';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Latih Naive Bayes dari tabel training_records dan aktifkan model hasilnya';
+    protected $description = 'Latih Gaussian Naive Bayes dari data latih lalu aktifkan';
 
-    /**
-     * Execute the console command.
-     */
     public function handle(AnemiaClassifier $classifier): int
     {
         try {
-            $model = $classifier->train((float) $this->option('alpha'));
-        } catch (RuntimeException $exception) {
+            $metrics = $classifier->train()->metrics;
+        } catch (RuntimeException|\InvalidArgumentException $exception) {
             $this->error($exception->getMessage());
 
             return self::FAILURE;
         }
 
-        $this->info("Model #{$model->id} dilatih dari {$model->sample_count} data (alpha {$model->alpha}) dan diaktifkan.");
+        $matrix = $metrics['confusion_matrix'];
 
-        $this->table(
-            ['Latih:Uji', 'Akurasi (rata-rata)', 'SD', 'Presisi', 'Recall', 'F1'],
-            collect($model->metrics['repeated_split'])->map(fn (array $row): array => [
-                $row['train_ratio'].':'.(100 - $row['train_ratio']),
-                $this->percent($row['accuracy']),
-                $this->percent($row['accuracy_sd']),
-                $this->percent($row['precision']),
-                $this->percent($row['recall']),
-                $this->percent($row['f1']),
-            ])->all(),
-        );
+        $this->info("Data uji: {$metrics['test_count']}");
+        $this->table(['', 'Aktual Anemia', 'Aktual Non Anemia'], [
+            ['Prediksi Anemia', $matrix['tp'], $matrix['fp']],
+            ['Prediksi Non Anemia', $matrix['fn'], $matrix['tn']],
+        ]);
+        $this->table(['Akurasi', 'Presisi', 'Recall', 'F1'], [array_map(
+            fn (string $key): string => number_format($metrics[$key] * 100, 2).'%',
+            ['accuracy', 'precision', 'recall', 'f1'],
+        )]);
 
         return self::SUCCESS;
-    }
-
-    private function percent(float $value): string
-    {
-        return number_format($value * 100, 2).'%';
     }
 }

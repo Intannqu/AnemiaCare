@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Model;
     'hipotensi',
     'diagnosis_asli',
     'label',
+    'jenis_data',
 ])]
 class TrainingRecord extends Model
 {

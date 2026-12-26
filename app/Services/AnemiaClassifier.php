@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\NaiveBayesModel;
 use App\Models\Screening;
 use App\Models\TrainingRecord;
-use App\Services\NaiveBayes\BernoulliNaiveBayes;
+use App\Services\NaiveBayes\GaussianNaiveBayes;
 use App\Services\NaiveBayes\ModelEvaluator;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
@@ -17,60 +17,47 @@ use RuntimeException;
  */
 class AnemiaClassifier
 {
-    /**
-     * Urutan atribut model (sama dengan kolom training_records).
-     *
-     * @var list<string>
-     */
-    public const FEATURES = [
-        'usia',
+    /** Atribut numerik (dihitung dengan distribusi Gaussian). */
+    public const NUMERIC_FEATURES = ['usia'];
+
+    /** Atribut nominal bernilai 0/1. */
+    public const NOMINAL_FEATURES = [
         'jenis_kelamin',
         'kelemahan_kelelahan',
         'jantung_berdebar',
         'sesak_napas',
         'pucat',
         'pusing',
-        'perubahan_warna_tinja',
         'hipotensi',
+        'perubahan_warna_tinja',
     ];
 
-    /** Batas usia: 0 = di bawah 15 tahun, 1 = 15 tahun ke atas. */
-    public const ADULT_AGE = 15;
-
-    /**
-     * Rasio data latih (%) yang dievaluasi; sama dengan tabel perbandingan di RapidMiner (95:5 sampai 50:50).
-     *
-     * @var list<int>
-     */
-    public const SPLIT_PERCENTAGES = [95, 90, 85, 80, 75, 70, 65, 60, 55, 50];
-
-    public const EVALUATION_SEED = 42;
-
-    public const EVALUATION_REPEATS = 30;
+    public const FEATURES = [...self::NUMERIC_FEATURES, ...self::NOMINAL_FEATURES];
 
     public function __construct(private readonly ModelEvaluator $evaluator) {}
 
     /**
-     * Latih model dari seluruh data di training_records, evaluasi, lalu aktifkan.
+     * Latih model dari data latih, uji dengan data uji, lalu aktifkan.
      */
-    public function train(float $alpha = 1.0): NaiveBayesModel
+    public function train(): NaiveBayesModel
     {
-        [$rows, $labels] = $this->trainingData();
+        [$rows, $labels] = $this->dataset('latih');
 
         if ($rows === []) {
-            throw new RuntimeException('Tabel training_records kosong. Jalankan: php artisan db:seed --class=TrainingRecordSeeder');
+            throw new RuntimeException('Data latih kosong. Jalankan: php artisan db:seed --class=TrainingRecordSeeder');
         }
 
-        $model = (new BernoulliNaiveBayes(self::FEATURES, $alpha))->fit($rows, $labels);
+        $model = (new GaussianNaiveBayes(self::NUMERIC_FEATURES, self::NOMINAL_FEATURES))->fit($rows, $labels);
+        $metrics = $this->evaluate($model);
 
-        return DB::transaction(function () use ($model, $rows, $labels, $alpha): NaiveBayesModel {
+        return DB::transaction(function () use ($model, $rows, $metrics): NaiveBayesModel {
             NaiveBayesModel::query()->where('is_active', true)->update(['is_active' => false]);
 
             return NaiveBayesModel::query()->create([
-                'alpha' => $alpha,
+                'alpha' => 1, // Laplace correction aktif
                 'sample_count' => count($rows),
                 'parameters' => $model->toArray(),
-                'metrics' => $this->evaluate($rows, $labels, $alpha),
+                'metrics' => $metrics,
                 'is_active' => true,
                 'trained_at' => now(),
             ]);
@@ -78,43 +65,20 @@ class AnemiaClassifier
     }
 
     /**
-     * Evaluasi pada beberapa rasio data latih:data uji (stratified).
+     * Uji model dengan data uji.
      *
-     * @param  list<array<string, int>>  $rows
-     * @param  list<int>  $labels
      * @return array<string, mixed>
      */
-    public function evaluate(array $rows, array $labels, float $alpha): array
+    public function evaluate(GaussianNaiveBayes $model): array
     {
-        $splits = [];
-        $repeated = [];
-
-        foreach (self::SPLIT_PERCENTAGES as $percentage) {
-            $ratio = $percentage / 100;
-
-            $splits[] = $this->evaluator->evaluateSplit($rows, $labels, self::FEATURES, $alpha, $ratio, self::EVALUATION_SEED);
-            $repeated[] = $this->evaluator->evaluateRepeated(
-                $rows, $labels, self::FEATURES, $alpha, $ratio, self::EVALUATION_REPEATS, self::EVALUATION_SEED,
-            );
-        }
+        [$rows, $labels] = $this->dataset('uji');
+        $matrix = $this->evaluator->confusionMatrix($labels, array_map($model->predict(...), $rows));
 
         return [
-            'seed' => self::EVALUATION_SEED,
-            'single_split' => $splits,
-            'repeated_split' => $repeated,
+            'test_count' => count($rows),
+            'confusion_matrix' => $matrix,
+            ...$this->evaluator->metrics($matrix),
         ];
-    }
-
-    /**
-     * Evaluasi ulang dari data yang ada di database tanpa menyimpan model.
-     *
-     * @return array<string, mixed>
-     */
-    public function evaluateFromDatabase(float $alpha = 1.0): array
-    {
-        [$rows, $labels] = $this->trainingData();
-
-        return $this->evaluate($rows, $labels, $alpha);
     }
 
     public function activeModel(): NaiveBayesModel
@@ -129,7 +93,7 @@ class AnemiaClassifier
     }
 
     /**
-     * Ubah isian form skrining menjadi atribut biner model.
+     * Ubah isian form skrining menjadi atribut model (usia tetap angka).
      *
      * @param  array<string, mixed>  $input  jenis_kelamin ('Laki-laki'|'Perempuan') dan gejala ('Ya'|'Tidak').
      * @return array<string, int>
@@ -139,7 +103,7 @@ class AnemiaClassifier
         $today ??= now();
 
         $features = [
-            'usia' => $this->ageInYears($birthDate, $today) >= self::ADULT_AGE ? 1 : 0,
+            'usia' => $this->ageInYears($birthDate, $today),
             'jenis_kelamin' => $input['jenis_kelamin'] === 'Laki-laki' ? 1 : 0,
         ];
 
@@ -161,7 +125,7 @@ class AnemiaClassifier
      */
     public function classify(array $features, NaiveBayesModel $model): array
     {
-        $classifier = BernoulliNaiveBayes::fromArray($model->parameters);
+        $classifier = GaussianNaiveBayes::fromArray($model->parameters);
         $probabilities = $classifier->predictProbabilities($features);
         $prediction = $classifier->predict($features);
 
@@ -172,20 +136,18 @@ class AnemiaClassifier
     }
 
     /**
+     * @param  'latih'|'uji'  $type
      * @return array{0: list<array<string, int>>, 1: list<int>}
      */
-    private function trainingData(): array
+    private function dataset(string $type): array
     {
-        $rows = [];
-        $labels = [];
+        $records = TrainingRecord::query()->where('jenis_data', $type)->orderBy('id')->get();
 
-        TrainingRecord::query()->orderBy('id')->each(function (TrainingRecord $record) use (&$rows, &$labels): void {
-            $rows[] = collect(self::FEATURES)
+        return [
+            $records->map(fn (TrainingRecord $record): array => collect(self::FEATURES)
                 ->mapWithKeys(fn (string $feature): array => [$feature => (int) $record->{$feature}])
-                ->all();
-            $labels[] = (int) $record->label;
-        });
-
-        return [$rows, $labels];
+                ->all())->all(),
+            $records->map(fn (TrainingRecord $record): int => (int) $record->label)->all(),
+        ];
     }
 }
