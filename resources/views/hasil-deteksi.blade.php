@@ -518,8 +518,8 @@
             'sesak_napas' => 'Apakah anda sering merasa sesak napas',
             'pucat' => 'Apakah anda terlihat pucat',
             'pusing' => 'Apakah anda sering merasakan pusing',
-            'perubahan_warna_tinja' => 'Apakah anda sering mengalami perubahan warna tinja',
             'hipotensi' => 'Apakah anda mengalami hipotensi (tekanan darah rendah)',
+            'perubahan_warna_tinja' => 'Apakah anda sering mengalami perubahan warna tinja',
         ];
 
         $jawaban = collect($gejala)
@@ -545,10 +545,10 @@
                     <div class="result-icon" aria-hidden="true">⚠️</div>
 
                     <div class="result-copy">
-                        <h2>Berpotensi Mengalami Anemia</h2>
+                        <h2>Kemungkinan Terdapat Gejala Anemia</h2>
                         <p>
                             Berdasarkan gejala yang Anda masukkan, terdapat
-                            potensi Anda mengalami anemia.
+                            kemungkinan Anda mengalami anemia.
                         </p>
                     </div>
                 </div>
@@ -557,7 +557,7 @@
                     <div class="result-icon" aria-hidden="true">💚</div>
 
                     <div class="result-copy">
-                        <h2>Tidak Ada Pontensi Gejala Anemia</h2>
+                        <h2>Kemungkinan Tidak Terdapat Gejala Anemia</h2>
                         <p>
                             Berdasarkan gejala yang Anda masukkan, tidak
                             ditemukan indikasi gejala yang mengarah pada anemia.
@@ -665,7 +665,7 @@
                                 <span class="status-icon no" aria-label="Tidak">
                                     ×
                                 </span>
-                                <span>No</span>
+                                <span>Tidak</span>
                             @endif
                         </div>
 
