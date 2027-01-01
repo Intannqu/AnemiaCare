@@ -545,10 +545,10 @@
                     <div class="result-icon" aria-hidden="true">⚠️</div>
 
                     <div class="result-copy">
-                        <h2>Kemungkinan Terdapat Gejala Anemia</h2>
+                        <h2>Berpotensi Mengalami Anemia</h2>
                         <p>
                             Berdasarkan gejala yang Anda masukkan, terdapat
-                            kemungkinan Anda mengalami anemia.
+                            potensi Anda mengalami anemia.
                         </p>
                     </div>
                 </div>
@@ -557,7 +557,7 @@
                     <div class="result-icon" aria-hidden="true">💚</div>
 
                     <div class="result-copy">
-                        <h2>Kemungkinan Tidak Terdapat Gejala Anemia</h2>
+                        <h2>Tidak Berpotensi Mengalami Anemia</h2>
                         <p>
                             Berdasarkan gejala yang Anda masukkan, tidak
                             ditemukan indikasi gejala yang mengarah pada anemia.
